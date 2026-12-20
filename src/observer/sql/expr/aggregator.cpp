@@ -34,3 +34,51 @@ RC SumAggregator::evaluate(Value& result)
   result = value_;
   return RC::SUCCESS;
 }
+
+RC CountAggregator::accumulate(const Value &)
+{
+  ++count_;
+  return RC::SUCCESS;
+}
+
+RC CountAggregator::evaluate(Value &result)
+{
+  result.set_int(count_);
+  return RC::SUCCESS;
+}
+
+RC AvgAggregator::accumulate(const Value &value)
+{
+  sum_ += value.attr_type() == AttrType::INTS ? static_cast<double>(value.get_int()) : value.get_float();
+  ++count_;
+  return RC::SUCCESS;
+}
+
+RC AvgAggregator::evaluate(Value &result)
+{
+  if (count_ == 0) {
+    result.set_string("NULL");
+  } else {
+    result.set_float(static_cast<float>(sum_ / count_));
+  }
+  return RC::SUCCESS;
+}
+
+RC ExtremumAggregator::accumulate(const Value &value)
+{
+  if (value_.attr_type() == AttrType::UNDEFINED ||
+      (maximum_ ? value.compare(value_) > 0 : value.compare(value_) < 0)) {
+    value_ = value;
+  }
+  return RC::SUCCESS;
+}
+
+RC ExtremumAggregator::evaluate(Value &result)
+{
+  if (value_.attr_type() == AttrType::UNDEFINED) {
+    result.set_string("NULL");
+  } else {
+    result = value_;
+  }
+  return RC::SUCCESS;
+}

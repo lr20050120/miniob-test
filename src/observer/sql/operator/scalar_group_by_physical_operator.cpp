@@ -83,9 +83,13 @@ RC ScalarGroupByPhysicalOperator::open(Trx *trx)
   }
 
   // 得到最终聚合后的值
-  if (group_value_) {
-    rc = evaluate(*group_value_);
+  // Scalar aggregation emits one row even when no rows match the filter.
+  if (!group_value_) {
+    AggregatorList aggregators;
+    create_aggregator_list(aggregators);
+    group_value_ = make_unique<GroupValueType>(std::move(aggregators), CompositeTuple{});
   }
+  rc = evaluate(*group_value_);
 
   emitted_ = false;
   return rc;

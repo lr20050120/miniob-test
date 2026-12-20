@@ -593,6 +593,10 @@ unique_ptr<Aggregator> AggregateExpr::create_aggregator() const
 {
   unique_ptr<Aggregator> aggregator;
   switch (aggregate_type_) {
+    case Type::COUNT: return make_unique<CountAggregator>();
+    case Type::AVG: return make_unique<AvgAggregator>();
+    case Type::MAX: return make_unique<ExtremumAggregator>(true);
+    case Type::MIN: return make_unique<ExtremumAggregator>(false);
     case Type::SUM: {
       aggregator = make_unique<SumAggregator>();
       break;
