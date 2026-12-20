@@ -418,6 +418,9 @@ RC ExpressionBinder::bind_aggregate_expression(
   unique_ptr<Expression>        &child_expr = unbound_aggregate_expr->child();
   vector<unique_ptr<Expression>> child_bound_expressions;
 
+  if (!child_expr) {
+    return RC::INVALID_ARGUMENT;
+  }
   if (child_expr->type() == ExprType::STAR) {
     if (aggregate_type != AggregateExpr::Type::COUNT) {
       return RC::INVALID_ARGUMENT;

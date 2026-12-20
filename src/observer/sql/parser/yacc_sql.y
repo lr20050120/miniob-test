@@ -598,8 +598,14 @@ expression:
     ;
 
 aggregate_expression:
-    ID LBRACE expression RBRACE {
-      $$ = create_aggregate_expression($1, $3, sql_string, &@$);
+    ID LBRACE expression_list RBRACE {
+      // Let the binder report invalid arity like other invalid function arguments.
+      Expression *child = $3->size() == 1 ? $3->front().release() : nullptr;
+      delete $3;
+      $$ = create_aggregate_expression($1, child, sql_string, &@$);
+    }
+    | ID LBRACE RBRACE {
+      $$ = create_aggregate_expression($1, nullptr, sql_string, &@$);
     }
     ;
 
