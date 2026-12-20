@@ -94,7 +94,9 @@ public:
   RC get_record(const RID &rid, Record &record);
 
   // TODO refactor
-  RC create_index(Trx *trx, const FieldMeta *field_meta, const char *index_name);
+  RC check_unique_keys(Trx *trx, span<const Record> records, const FieldMeta *updated_field = nullptr);
+
+  RC create_index(Trx *trx, const FieldMeta *field_meta, const char *index_name, bool unique = false);
 
   RC get_record_scanner(RecordScanner *&scanner, Trx *trx, ReadWriteMode mode);
 

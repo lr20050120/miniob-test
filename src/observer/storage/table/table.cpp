@@ -13,6 +13,7 @@ See the Mulan PSL v2 for more details. */
 //
 
 #include <limits.h>
+#include <set>
 #include <string.h>
 
 #include "common/defs.h"
@@ -274,9 +275,45 @@ RC Table::get_chunk_scanner(ChunkFileScanner &scanner, Trx *trx, ReadWriteMode m
   return engine_->get_chunk_scanner(scanner, trx, mode);
 }
 
-RC Table::create_index(Trx *trx, const FieldMeta *field_meta, const char *index_name)
+RC Table::check_unique_keys(Trx *trx, span<const Record> records, const FieldMeta *updated_field)
 {
-  return engine_->create_index(trx, field_meta, index_name);
+  for (int i = 0; i < table_meta_.index_num(); ++i) {
+    const IndexMeta *meta = table_meta_.index(i);
+    if (!meta->is_unique()) {
+      continue;
+    }
+    const FieldMeta *field = table_meta_.field(meta->field());
+    if (updated_field && field != updated_field) {
+      continue;
+    }
+
+    Index *index = find_index(meta->name());
+    if (!index) {
+      return RC::INTERNAL;
+    }
+    // Compare encoded values with the same rules as the B+ tree. The records
+    // own the key bytes for the duration of this statement.
+    AttrComparator compare;
+    compare.init(field->type(), field->len());
+    auto less = [&](const char *a, const char *b) { return compare(a, b) < 0; };
+    std::set<const char *, decltype(less)> seen(less);
+    for (const Record &record : records) {
+      const char *key = record.data() + field->offset();
+      if (!seen.insert(key).second) {
+        return RC::RECORD_DUPLICATE_KEY;
+      }
+      RC rc = index->check_unique(*this, key, trx, updated_field ? &record.rid() : nullptr);
+      if (OB_FAIL(rc)) {
+        return rc;
+      }
+    }
+  }
+  return RC::SUCCESS;
+}
+
+RC Table::create_index(Trx *trx, const FieldMeta *field_meta, const char *index_name, bool unique)
+{
+  return engine_->create_index(trx, field_meta, index_name, unique);
 }
 
 RC Table::delete_record(const Record &record)
