@@ -29,6 +29,8 @@ See the Mulan PSL v2 for more details. */
 
 #include "sql/stmt/calc_stmt.h"
 #include "sql/stmt/delete_stmt.h"
+#include "sql/stmt/update_stmt.h"
+#include "sql/operator/update_logical_operator.h"
 #include "sql/stmt/explain_stmt.h"
 #include "sql/stmt/filter_stmt.h"
 #include "sql/stmt/insert_stmt.h"
@@ -65,7 +67,14 @@ RC LogicalPlanGenerator::create(Stmt *stmt, unique_ptr<LogicalOperator> &logical
     case StmtType::DELETE: {
       DeleteStmt *delete_stmt = static_cast<DeleteStmt *>(stmt);
 
-      rc = create_plan(delete_stmt, logical_operator);
+      logical_operator = make_unique<DeleteLogicalOperator>(delete_stmt->table());
+      rc = add_write_scan(delete_stmt->table(), delete_stmt->filter_stmt(), *logical_operator);
+    } break;
+
+    case StmtType::UPDATE: {
+      auto *update = static_cast<UpdateStmt *>(stmt);
+      logical_operator = make_unique<UpdateLogicalOperator>(update->table(), update->field(), update->value());
+      rc = add_write_scan(update->table(), update->filter_stmt(), *logical_operator);
     } break;
 
     case StmtType::EXPLAIN: {
@@ -237,30 +246,22 @@ RC LogicalPlanGenerator::create_plan(InsertStmt *insert_stmt, unique_ptr<Logical
   return RC::SUCCESS;
 }
 
-RC LogicalPlanGenerator::create_plan(DeleteStmt *delete_stmt, unique_ptr<LogicalOperator> &logical_operator)
+RC LogicalPlanGenerator::add_write_scan(Table *table, FilterStmt *filter, LogicalOperator &parent)
 {
-  Table                      *table       = delete_stmt->table();
-  FilterStmt                 *filter_stmt = delete_stmt->filter_stmt();
-  unique_ptr<LogicalOperator> table_get_oper(new TableGetLogicalOperator(table, ReadWriteMode::READ_WRITE));
-
-  unique_ptr<LogicalOperator> predicate_oper;
-
-  RC rc = create_plan(filter_stmt, predicate_oper);
-  if (rc != RC::SUCCESS) {
+  unique_ptr<LogicalOperator> predicate;
+  RC rc = create_plan(filter, predicate);
+  if (OB_FAIL(rc)) {
     return rc;
   }
 
-  unique_ptr<LogicalOperator> delete_oper(new DeleteLogicalOperator(table));
-
-  if (predicate_oper) {
-    predicate_oper->add_child(std::move(table_get_oper));
-    delete_oper->add_child(std::move(predicate_oper));
+  auto scan = make_unique<TableGetLogicalOperator>(table, ReadWriteMode::READ_WRITE);
+  if (predicate) {
+    predicate->add_child(std::move(scan));
+    parent.add_child(std::move(predicate));
   } else {
-    delete_oper->add_child(std::move(table_get_oper));
+    parent.add_child(std::move(scan));
   }
-
-  logical_operator = std::move(delete_oper);
-  return rc;
+  return RC::SUCCESS;
 }
 
 RC LogicalPlanGenerator::create_plan(ExplainStmt *explain_stmt, unique_ptr<LogicalOperator> &logical_operator)

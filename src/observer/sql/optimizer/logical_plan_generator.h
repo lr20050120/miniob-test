@@ -23,7 +23,7 @@ class CalcStmt;
 class SelectStmt;
 class FilterStmt;
 class InsertStmt;
-class DeleteStmt;
+class Table;
 class ExplainStmt;
 class LogicalOperator;
 
@@ -40,7 +40,7 @@ private:
   RC create_plan(SelectStmt *select_stmt, unique_ptr<LogicalOperator> &logical_operator);
   RC create_plan(FilterStmt *filter_stmt, unique_ptr<LogicalOperator> &logical_operator);
   RC create_plan(InsertStmt *insert_stmt, unique_ptr<LogicalOperator> &logical_operator);
-  RC create_plan(DeleteStmt *delete_stmt, unique_ptr<LogicalOperator> &logical_operator);
+  RC add_write_scan(Table *table, FilterStmt *filter, LogicalOperator &parent);
   RC create_plan(ExplainStmt *explain_stmt, unique_ptr<LogicalOperator> &logical_operator);
 
   RC create_group_by_plan(SelectStmt *select_stmt, unique_ptr<LogicalOperator> &logical_operator);
