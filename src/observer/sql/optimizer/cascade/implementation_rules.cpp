@@ -21,6 +21,8 @@ See the Mulan PSL v2 for more details. */
 #include "sql/operator/calc_logical_operator.h"
 #include "sql/operator/calc_physical_operator.h"
 #include "sql/operator/delete_logical_operator.h"
+#include "sql/operator/update_logical_operator.h"
+#include "sql/operator/update_physical_operator.h"
 #include "sql/operator/delete_physical_operator.h"
 #include "sql/operator/predicate_logical_operator.h"
 #include "sql/operator/predicate_physical_operator.h"
@@ -169,6 +171,27 @@ void LogicalDeleteToDelete::transform(OperatorNode* input,
   }
 
   transformed->emplace_back(std::move(delete_phys_oper));
+}
+
+// -------------------------------------------------------------------------------------------------
+// PhysicalUpdate
+// -------------------------------------------------------------------------------------------------
+LogicalUpdateToUpdate::LogicalUpdateToUpdate()
+{
+  type_ = RuleType::UPDATE_TO_PHYSICAL;
+  match_pattern_ = make_unique<Pattern>(OpType::LOGICALUPDATE);
+  match_pattern_->add_child(new Pattern(OpType::LEAF));
+}
+
+void LogicalUpdateToUpdate::transform(OperatorNode *input, std::vector<std::unique_ptr<OperatorNode>> *transformed,
+    OptimizerContext *) const
+{
+  auto *update = static_cast<UpdateLogicalOperator *>(input);
+  auto oper = make_unique<UpdatePhysicalOperator>(update->table(), update->field(), update->value());
+  for (auto &child : update->children()) {
+    oper->add_general_child(child.get());
+  }
+  transformed->emplace_back(std::move(oper));
 }
 
 // -------------------------------------------------------------------------------------------------
