@@ -40,3 +40,9 @@ UPDATE Update_table_1 SET t_name='N01' WHERE id=100;
 
 -- echo 10. update with invalid value
 UPDATE Update_table_1 SET col1='N01' WHERE id=1;
+
+-- echo 11. Look up the old and new index keys
+SELECT id FROM Update_table_1 WHERE id=3;
+SELECT id FROM Update_table_1 WHERE id=4;
+UPDATE Update_table_1 SET id=5 WHERE id=4;
+SELECT id FROM Update_table_1 WHERE id=5;
