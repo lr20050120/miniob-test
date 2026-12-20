@@ -1,0 +1,15 @@
+-- echo Multi-row insert and existing single-row syntax
+CREATE TABLE batch_t(id int, amount float, name char(8), birthday date);
+CREATE INDEX batch_id ON batch_t(id);
+INSERT INTO batch_t VALUES (1,1.5,'first','2020-2-29'),(2,2,'second','2021-2-28');
+INSERT INTO batch_t VALUES (3,3.25,'third','2022-1-1');
+-- sort SELECT * FROM batch_t;
+SELECT name FROM batch_t WHERE id=2;
+
+-- echo Failed batches must not leave a prefix
+INSERT INTO batch_t VALUES (4,4,'four','2023-1-1'),(5,5,'five','2023-2-29');
+INSERT INTO batch_t VALUES (6,6,'six','2023-1-1'),(7,7);
+INSERT INTO batch_t VALUES (8,8,'eight','2023-1-1'),('bad',9,'nine','2023-1-1');
+SELECT count(*),max(id) FROM batch_t;
+SELECT id FROM batch_t WHERE id=4;
+DROP TABLE batch_t;
