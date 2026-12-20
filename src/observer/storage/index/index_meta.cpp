@@ -22,13 +22,14 @@ See the Mulan PSL v2 for more details. */
 const static Json::StaticString FIELD_NAME("name");
 const static Json::StaticString FIELD_FIELD_NAME("field_name");
 
-RC IndexMeta::init(const char *name, const FieldMeta &field)
+RC IndexMeta::init(const char *name, const FieldMeta &field, bool unique)
 {
   if (common::is_blank(name)) {
     LOG_ERROR("Failed to init index, name is empty.");
     return RC::INVALID_ARGUMENT;
   }
 
+  unique_ = unique;
   name_  = name;
   field_ = field.name();
   return RC::SUCCESS;
@@ -36,6 +37,7 @@ RC IndexMeta::init(const char *name, const FieldMeta &field)
 
 void IndexMeta::to_json(Json::Value &json_value) const
 {
+  json_value["unique"]         = unique_;
   json_value[FIELD_NAME]       = name_;
   json_value[FIELD_FIELD_NAME] = field_;
 }
@@ -61,7 +63,7 @@ RC IndexMeta::from_json(const TableMeta &table, const Json::Value &json_value, I
     return RC::SCHEMA_FIELD_MISSING;
   }
 
-  return index.init(name_value.asCString(), *field);
+  return index.init(name_value.asCString(), *field, json_value.get("unique", false).asBool());
 }
 
 const char *IndexMeta::name() const { return name_.c_str(); }
