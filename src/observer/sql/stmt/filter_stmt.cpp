@@ -39,6 +39,7 @@ RC FilterStmt::create(Db *db, Table *default_table, unordered_map<string, Table 
 
     rc = create_filter_unit(db, default_table, tables, conditions[i], filter_unit);
     if (rc != RC::SUCCESS) {
+      delete filter_unit;
       delete tmp_stmt;
       LOG_WARN("failed to create filter unit. condition index=%d", i);
       return rc;
