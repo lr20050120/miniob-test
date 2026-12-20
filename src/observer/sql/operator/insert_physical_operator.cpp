@@ -19,24 +19,37 @@ See the Mulan PSL v2 for more details. */
 
 using namespace std;
 
-InsertPhysicalOperator::InsertPhysicalOperator(Table *table, vector<Value> &&values)
-    : table_(table), values_(std::move(values))
+InsertPhysicalOperator::InsertPhysicalOperator(Table *table, vector<vector<Value>> &&rows)
+    : table_(table), rows_(std::move(rows))
 {}
 
 RC InsertPhysicalOperator::open(Trx *trx)
 {
-  Record record;
-  RC     rc = table_->make_record(static_cast<int>(values_.size()), values_.data(), record);
-  if (rc != RC::SUCCESS) {
-    LOG_WARN("failed to make record. rc=%s", strrc(rc));
-    return rc;
+  // Convert all rows before writing, so a bad value cannot leave a partial batch.
+  vector<Record> records(rows_.size());
+  for (size_t i = 0; i < rows_.size(); ++i) {
+    RC rc = table_->make_record(rows_[i].size(), rows_[i].data(), records[i]);
+    if (OB_FAIL(rc)) {
+      return rc;
+    }
   }
 
-  rc = trx->insert_record(table_, record);
-  if (rc != RC::SUCCESS) {
-    LOG_WARN("failed to insert record by transaction. rc=%s", strrc(rc));
+  for (size_t i = 0; i < records.size(); ++i) {
+    RC rc = trx->insert_record(table_, records[i]);
+    if (OB_FAIL(rc)) {
+      // The default transaction manager has no undo log.
+      if (trx->type() == TrxKit::VACUOUS) {
+        while (i > 0) {
+          RC undo = trx->delete_record(table_, records[--i]);
+          if (OB_FAIL(undo)) {
+            LOG_ERROR("Failed to undo batch insert: %s", strrc(undo));
+          }
+        }
+      }
+      return rc;
+    }
   }
-  return rc;
+  return RC::SUCCESS;
 }
 
 RC InsertPhysicalOperator::next() { return RC::RECORD_EOF; }
