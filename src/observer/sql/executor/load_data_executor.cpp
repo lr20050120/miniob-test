@@ -70,6 +70,9 @@ RC insert_record_from_file(
   if (RC::SUCCESS == rc) {
     Record record;
     rc = table->make_record(field_num, record_values.data(), record);
+    if (OB_SUCC(rc)) {
+      rc = table->check_unique_keys(nullptr, span<const Record>(&record, 1));
+    }
     if (rc != RC::SUCCESS) {
       errmsg << "insert failed.";
     } else if (RC::SUCCESS != (rc = table->insert_record(record))) {

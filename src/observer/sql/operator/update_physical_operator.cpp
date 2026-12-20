@@ -40,14 +40,20 @@ RC UpdatePhysicalOperator::open(Trx *trx)
     return close_rc;
   }
 
-  for (Record &record : records) {
-    Record updated = record;
+  vector<Record> replacements = records;
+  for (Record &updated : replacements) {
     char *dest = updated.data() + field_->offset();
     memset(dest, 0, field_->len());
     if (value_.length() > 0) {
       memcpy(dest, value_.data(), std::min<int>(field_->len(), value_.length()));
     }
-    rc = trx->update_record(table_, record, updated);
+  }
+  rc = table_->check_unique_keys(trx, replacements, field_);
+  if (OB_FAIL(rc)) {
+    return rc;
+  }
+  for (size_t i = 0; i < records.size(); ++i) {
+    rc = trx->update_record(table_, records[i], replacements[i]);
     if (OB_FAIL(rc)) {
       return rc;
     }

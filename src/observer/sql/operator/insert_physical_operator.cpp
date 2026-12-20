@@ -34,6 +34,11 @@ RC InsertPhysicalOperator::open(Trx *trx)
     }
   }
 
+  RC check = table_->check_unique_keys(trx, records);
+  if (OB_FAIL(check)) {
+    return check;
+  }
+
   for (size_t i = 0; i < records.size(); ++i) {
     RC rc = trx->insert_record(table_, records[i]);
     if (OB_FAIL(rc)) {
