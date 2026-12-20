@@ -23,6 +23,7 @@ See the Mulan PSL v2 for more details. */
 #include "storage/record/record_manager.h"
 
 class IndexScanner;
+class Trx;
 
 /**
  * @brief 索引
@@ -50,6 +51,9 @@ public:
   }
 
   virtual bool is_vector_index() { return false; }
+
+  // Ignore the row being updated and historical versions invisible to the transaction.
+  RC check_unique(Table &table, const char *key, Trx *trx = nullptr, const RID *ignore = nullptr);
 
   const IndexMeta &index_meta() const { return index_meta_; }
 

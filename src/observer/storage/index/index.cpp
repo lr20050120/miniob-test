@@ -13,10 +13,45 @@ See the Mulan PSL v2 for more details. */
 //
 
 #include "storage/index/index.h"
+#include "storage/table/table.h"
+#include "storage/trx/trx.h"
 
 RC Index::init(const IndexMeta &index_meta, const FieldMeta &field_meta)
 {
   index_meta_ = index_meta;
   field_meta_ = field_meta;
   return RC::SUCCESS;
+}
+
+RC Index::check_unique(Table &table, const char *key, Trx *trx, const RID *ignore)
+{
+  const int len = field_meta_.len();
+  unique_ptr<IndexScanner> scanner(create_scanner(key, len, true, key, len, true));
+  if (!scanner) {
+    return RC::INTERNAL;
+  }
+
+  RID rid;
+  RC rc;
+  while (OB_SUCC(rc = scanner->next_entry(&rid))) {
+    if (ignore && *ignore == rid) {
+      continue;
+    }
+    if (trx && trx->type() == TrxKit::MVCC) {
+      Record existing;
+      rc = table.get_record(rid, existing);
+      if (OB_FAIL(rc)) {
+        return rc;
+      }
+      rc = trx->visit_record(&table, existing, ReadWriteMode::READ_ONLY);
+      if (rc == RC::RECORD_INVISIBLE) {
+        continue;
+      }
+      if (OB_FAIL(rc)) {
+        return rc;
+      }
+    }
+    return RC::RECORD_DUPLICATE_KEY;
+  }
+  return rc == RC::RECORD_EOF ? RC::SUCCESS : rc;
 }
