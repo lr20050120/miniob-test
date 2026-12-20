@@ -176,6 +176,36 @@ RC Db::create_table(const char *table_name, span<const AttrInfoSqlNode> attribut
   return RC::SUCCESS;
 }
 
+RC Db::drop_table(const char *table_name)
+{
+  auto it = opened_tables_.find(table_name);
+  if (it == opened_tables_.end()) {
+    return RC::SCHEMA_TABLE_NOT_EXIST;
+  }
+
+  const TableMeta &meta = it->second->table_meta();
+  vector<string> files{table_data_file(path_.c_str(), table_name), table_lob_file(path_.c_str(), table_name)};
+  for (int i = 0; i < meta.index_num(); ++i) {
+    files.push_back(table_index_file(path_.c_str(), table_name, meta.index(i)->name()));
+  }
+
+  // Remove the catalog entry first so recovery cannot reopen a partially deleted table.
+  if (remove(table_meta_file(path_.c_str(), table_name).c_str()) != 0) {
+    return RC::FILE_REMOVE;
+  }
+  delete it->second;
+  opened_tables_.erase(it);
+
+  RC rc = RC::SUCCESS;
+  for (const string &file : files) {
+    if (remove(file.c_str()) != 0 && errno != ENOENT) {
+      LOG_ERROR("Failed to remove %s: %s", file.c_str(), strerror(errno));
+      rc = RC::FILE_REMOVE;
+    }
+  }
+  return rc;
+}
+
 Table *Db::find_table(const char *table_name) const
 {
   unordered_map<string, Table *>::const_iterator iter = opened_tables_.find(table_name);
