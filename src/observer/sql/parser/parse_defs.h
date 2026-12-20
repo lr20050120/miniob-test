@@ -111,7 +111,7 @@ struct CalcSqlNode
 struct InsertSqlNode
 {
   string        relation_name;  ///< Relation to insert into
-  vector<Value> values;         ///< 要插入的值
+  vector<vector<Value>> rows;   ///< 每组 VALUES 对应一行
 };
 
 /**
@@ -189,6 +189,7 @@ struct AnalyzeTableSqlNode
  */
 struct CreateIndexSqlNode
 {
+  bool   unique = false;
   string index_name;      ///< Index name
   string relation_name;   ///< Relation name
   string attribute_name;  ///< Attribute name
