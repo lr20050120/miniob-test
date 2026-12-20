@@ -82,7 +82,18 @@ RC BplusTreeIndex::close()
 
 RC BplusTreeIndex::insert_entry(const char *record, const RID *rid)
 {
-  return index_handler_.insert_entry(record + field_meta_.offset(), rid);
+  const char *key = record + field_meta_.offset();
+  // MVCC indexes retain historical versions. Their checks require a transaction
+  // snapshot and are performed before the write, not on raw index entries.
+  if (!index_meta_.is_unique() || table_->table_meta().sys_field_num() != 0) {
+    return index_handler_.insert_entry(key, rid);
+  }
+  std::lock_guard<std::mutex> lock(unique_mutex_);
+  RC rc = check_unique(*table_, key);
+  if (OB_FAIL(rc)) {
+    return rc;
+  }
+  return index_handler_.insert_entry(key, rid);
 }
 
 RC BplusTreeIndex::delete_entry(const char *record, const RID *rid)

@@ -14,6 +14,8 @@ See the Mulan PSL v2 for more details. */
 
 #pragma once
 
+#include <mutex>
+
 #include "storage/index/bplus_tree.h"
 #include "storage/index/index.h"
 
@@ -43,6 +45,7 @@ public:
   RC sync() override;
 
 private:
+  std::mutex       unique_mutex_;
   bool             inited_ = false;
   Table           *table_  = nullptr;
   BplusTreeHandler index_handler_;

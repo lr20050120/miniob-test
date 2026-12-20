@@ -205,7 +205,7 @@ RC HeapTableEngine::create_index(Trx *trx, const FieldMeta *field_meta, const ch
 
   Record record;
   while (OB_SUCC(rc = scan->next(record))) {
-    if (unique) {
+    if (unique && table_meta_->sys_field_num() != 0) {
       rc = index->check_unique(*table_, record.data() + field_meta->offset());
       if (OB_FAIL(rc)) {
         return rc;
