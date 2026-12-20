@@ -116,8 +116,9 @@ void Value::set_data(char *data, int length)
     case AttrType::CHARS: {
       set_string(data, length);
     } break;
+    case AttrType::DATES:
     case AttrType::INTS: {
-      value_.int_value_ = *(int *)data;
+      memcpy(&value_.int_value_, data, sizeof(value_.int_value_));
       length_           = length;
     } break;
     case AttrType::FLOATS: {
@@ -194,8 +195,10 @@ void Value::set_empty_string(int len)
 void Value::set_value(const Value &value)
 {
   switch (value.attr_type_) {
+    case AttrType::DATES:
     case AttrType::INTS: {
       set_int(value.get_int());
+      attr_type_ = value.attr_type();
     } break;
     case AttrType::FLOATS: {
       set_float(value.get_float());
@@ -258,6 +261,7 @@ int Value::get_int() const
         return 0;
       }
     }
+    case AttrType::DATES:
     case AttrType::INTS: {
       return value_.int_value_;
     }
