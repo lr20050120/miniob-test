@@ -90,6 +90,46 @@ RC HeapTableEngine::get_record(const RID &rid, Record &record)
   return rc;
 }
 
+RC HeapTableEngine::update_record_with_trx(const Record &old_record, const Record &new_record, Trx *)
+{
+  const RID &rid = old_record.rid();
+  vector<Index *> changed;
+  auto restore_indexes = [&]() {
+    for (Index *index : changed) {
+      index->delete_entry(new_record.data(), &rid);
+      index->insert_entry(old_record.data(), &rid);
+    }
+  };
+
+  for (Index *index : indexes_) {
+    const FieldMeta *field = table_meta_->field(index->index_meta().field());
+    if (memcmp(old_record.data() + field->offset(), new_record.data() + field->offset(), field->len()) == 0) {
+      continue;
+    }
+    RC rc = index->insert_entry(new_record.data(), &rid);
+    if (OB_FAIL(rc)) {
+      restore_indexes();
+      return rc;
+    }
+    rc = index->delete_entry(old_record.data(), &rid);
+    if (OB_FAIL(rc)) {
+      index->delete_entry(new_record.data(), &rid);
+      restore_indexes();
+      return rc;
+    }
+    changed.push_back(index);
+  }
+
+  RC rc = visit_record(rid, [&](Record &record) {
+    memcpy(record.data(), new_record.data(), record.len());
+    return true;
+  });
+  if (OB_FAIL(rc)) {
+    restore_indexes();
+  }
+  return rc;
+}
+
 RC HeapTableEngine::delete_record(const Record &record)
 {
   RC rc = RC::SUCCESS;

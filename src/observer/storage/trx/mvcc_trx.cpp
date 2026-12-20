@@ -172,6 +172,13 @@ RC MvccTrx::delete_record(Table *table, Record &record)
   return RC::SUCCESS;
 }
 
+RC MvccTrx::update_record(Table *table, Record &old_record, Record &new_record)
+{
+  // Retain the previous version for readers and reuse transactional undo.
+  RC rc = delete_record(table, old_record);
+  return OB_FAIL(rc) ? rc : insert_record(table, new_record);
+}
+
 RC MvccTrx::visit_record(Table *table, Record &record, ReadWriteMode mode)
 {
   Field begin_field;
