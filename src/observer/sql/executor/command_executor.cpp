@@ -45,8 +45,13 @@ RC CommandExecutor::execute(SQLStageEvent *sql_event)
     } break;
 
     case StmtType::DROP_TABLE: {
+      Session *session = sql_event->session_event()->session();
+      // Pending transaction operations can still reference the table at commit or rollback.
+      if (session->is_trx_multi_operation_mode()) {
+        return RC::UNSUPPORTED;
+      }
       auto *drop = static_cast<DropTableStmt *>(stmt);
-      rc = sql_event->session_event()->session()->get_current_db()->drop_table(drop->table_name().c_str());
+      rc = session->get_current_db()->drop_table(drop->table_name().c_str());
     } break;
 
     case StmtType::DESC_TABLE: {
