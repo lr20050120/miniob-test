@@ -410,8 +410,8 @@ attr_def:
     ;
 
 nullable_opt:
-    /* 默认允许 NULL */
-    { $$ = 1; }
+    /* MiniOB 题目约定：未写约束的列默认 NOT NULL */
+    { $$ = 0; }
     | NULL_T { $$ = 1; }
     | NULLABLE { $$ = 1; }
     | NOT NULL_T { $$ = 0; }

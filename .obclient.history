@@ -1868,133 +1868,133 @@ select * from ssq_1 where col1 = (select * from ssq_2);
 select * from ssq_1 where col1 in (select * from ssq_2);
 ### 2026-12-26 16:14:04.836
 select * from ssq_1 where col1 not in (select * from ssq_2);
-### 2026-12-26 16:14:12.643
+### 2026-12-26 16:20:54.614
 CREATE TABLE null_table(id int not null, num int nullable, price float not null, birthday date nullable);
-### 2026-12-26 16:14:13.358
+### 2026-12-26 16:20:54.987
 CREATE TABLE null_table2(id int not null, num int nullable, price float not null, birthday date nullable);
-### 2026-12-26 16:14:13.363
+### 2026-12-26 16:20:54.993
 CREATE INDEX index_num on null_table(num);
-### 2026-12-26 16:14:13.372
+### 2026-12-26 16:20:55.003
 INSERT INTO null_table VALUES (1, 18, 10.0, '2020-01-01');
-### 2026-12-26 16:14:13.377
+### 2026-12-26 16:20:55.010
 INSERT INTO null_table VALUES (2, null, 20.0, '2010-01-11');
-### 2026-12-26 16:14:13.378
+### 2026-12-26 16:20:55.010
 INSERT INTO null_table VALUES (3, 12, 30.0, null);
-### 2026-12-26 16:14:13.380
+### 2026-12-26 16:20:55.012
 INSERT INTO null_table VALUES (4, 15, 30.0, '2021-01-31');
-### 2026-12-26 16:14:13.381
+### 2026-12-26 16:20:55.013
 INSERT INTO null_table2 VALUES (1, 18, 30.0, '2021-01-31');
-### 2026-12-26 16:14:13.382
+### 2026-12-26 16:20:55.014
 INSERT INTO null_table2 VALUES (2, null, 40.0, null);
-### 2026-12-26 16:14:13.382
+### 2026-12-26 16:20:55.016
 INSERT INTO null_table VALUES (5, 15, null, '2021-01-31');
-### 2026-12-26 16:14:13.383
+### 2026-12-26 16:20:55.017
 INSERT INTO null_table VALUES (null, 15, 30.0, '2021-01-31');
-### 2026-12-26 16:14:13.383
+### 2026-12-26 16:20:55.017
 SELECT * FROM null_table;
-### 2026-12-26 16:14:13.386
+### 2026-12-26 16:20:55.021
 SELECT * FROM null_table where 1 is null;
-### 2026-12-26 16:14:13.388
+### 2026-12-26 16:20:55.023
 SELECT * FROM null_table where 1 is not null;
-### 2026-12-26 16:14:13.389
+### 2026-12-26 16:20:55.024
 SELECT * FROM null_table where null=1;
-### 2026-12-26 16:14:13.390
+### 2026-12-26 16:20:55.025
 SELECT * FROM null_table where 1=null;
-### 2026-12-26 16:14:13.390
+### 2026-12-26 16:20:55.027
 SELECT * FROM null_table where 1<>null;
-### 2026-12-26 16:14:13.392
+### 2026-12-26 16:20:55.028
 SELECT * FROM null_table where 1<null;
-### 2026-12-26 16:14:13.393
+### 2026-12-26 16:20:55.029
 SELECT * FROM null_table where 1>null;
-### 2026-12-26 16:14:13.394
+### 2026-12-26 16:20:55.030
 SELECT * FROM null_table where null is null;
-### 2026-12-26 16:14:13.395
+### 2026-12-26 16:20:55.031
 SELECT * FROM null_table where null is not null;
-### 2026-12-26 16:14:13.396
+### 2026-12-26 16:20:55.032
 SELECT * FROM null_table WHERE null=null;
-### 2026-12-26 16:14:13.397
+### 2026-12-26 16:20:55.033
 SELECT * FROM null_table WHERE null<>null;
-### 2026-12-26 16:14:13.398
+### 2026-12-26 16:20:55.034
 SELECT * FROM null_table WHERE null>null;
-### 2026-12-26 16:14:13.399
+### 2026-12-26 16:20:55.035
 SELECT * FROM null_table WHERE null<null;
-### 2026-12-26 16:14:13.400
+### 2026-12-26 16:20:55.036
 SELECT * FROM null_table where 'a' is null;
-### 2026-12-26 16:14:13.401
+### 2026-12-26 16:20:55.037
 SELECT * FROM null_table where 'a' is not null;
-### 2026-12-26 16:14:13.401
+### 2026-12-26 16:20:55.038
 SELECT * FROM null_table WHERE null='a';
-### 2026-12-26 16:14:13.402
+### 2026-12-26 16:20:55.039
 SELECT * FROM null_table WHERE 'a'=null;
-### 2026-12-26 16:14:13.403
+### 2026-12-26 16:20:55.040
 SELECT * FROM null_table WHERE 'a'<>null;
-### 2026-12-26 16:14:13.404
+### 2026-12-26 16:20:55.041
 SELECT * FROM null_table WHERE 'a'>null;
-### 2026-12-26 16:14:13.405
+### 2026-12-26 16:20:55.042
 SELECT * FROM null_table WHERE 'a'<null;
-### 2026-12-26 16:14:13.406
+### 2026-12-26 16:20:55.043
 SELECT * FROM null_table where '2021-01-31' is null;
-### 2026-12-26 16:14:13.406
+### 2026-12-26 16:20:55.044
 SELECT * FROM null_table where '2021-01-31' is not null;
-### 2026-12-26 16:14:13.407
+### 2026-12-26 16:20:55.045
 SELECT * FROM null_table WHERE null='2021-01-31';
-### 2026-12-26 16:14:13.408
+### 2026-12-26 16:20:55.045
 SELECT * FROM null_table WHERE '2021-01-31'=null;
-### 2026-12-26 16:14:13.409
+### 2026-12-26 16:20:55.047
 SELECT * FROM null_table WHERE '2021-01-31'>null;
-### 2026-12-26 16:14:13.410
+### 2026-12-26 16:20:55.048
 SELECT * FROM null_table WHERE '2021-01-31'<null;
-### 2026-12-26 16:14:13.411
+### 2026-12-26 16:20:55.049
 SELECT * FROM null_table where birthday is not null;
-### 2026-12-26 16:14:13.412
+### 2026-12-26 16:20:55.049
 SELECT * FROM null_table where birthday is null;
-### 2026-12-26 16:14:13.413
+### 2026-12-26 16:20:55.050
 SELECT * FROM null_table where birthday = null;
-### 2026-12-26 16:14:13.415
+### 2026-12-26 16:20:55.051
 SELECT * FROM null_table where null = birthday;
-### 2026-12-26 16:14:13.416
+### 2026-12-26 16:20:55.053
 SELECT * FROM null_table where birthday <> null;
-### 2026-12-26 16:14:13.417
+### 2026-12-26 16:20:55.054
 SELECT * FROM null_table where birthday > null;
-### 2026-12-26 16:14:13.418
+### 2026-12-26 16:20:55.055
 SELECT * FROM null_table where birthday < null;
-### 2026-12-26 16:14:13.419
+### 2026-12-26 16:20:55.056
 SELECT * FROM null_table where num is not null;
-### 2026-12-26 16:14:13.420
+### 2026-12-26 16:20:55.057
 SELECT * FROM null_table where num is null;
-### 2026-12-26 16:14:13.421
+### 2026-12-26 16:20:55.058
 SELECT * FROM null_table where num = null;
-### 2026-12-26 16:14:13.422
+### 2026-12-26 16:20:55.059
 SELECT * FROM null_table where null = num;
-### 2026-12-26 16:14:13.423
+### 2026-12-26 16:20:55.060
 SELECT * FROM null_table where num <> null;
-### 2026-12-26 16:14:13.424
+### 2026-12-26 16:20:55.061
 SELECT * FROM null_table where num > null;
-### 2026-12-26 16:14:13.425
+### 2026-12-26 16:20:55.062
 SELECT * FROM null_table where num < null;
-### 2026-12-26 16:14:13.426
+### 2026-12-26 16:20:55.063
 SELECT null_table.num,null_table2.num,null_table.birthday FROM null_table,null_table2 where null_table.num=null_table2.num;
-### 2026-12-26 16:14:13.429
+### 2026-12-26 16:20:55.067
 SELECT count(*) FROM null_table;
-### 2026-12-26 16:14:13.431
+### 2026-12-26 16:20:55.069
 SELECT count(price) FROM null_table;
-### 2026-12-26 16:14:13.432
+### 2026-12-26 16:20:55.070
 SELECT count(birthday) FROM null_table;
-### 2026-12-26 16:14:13.433
+### 2026-12-26 16:20:55.071
 SELECT avg(num) FROM null_table;
-### 2026-12-26 16:14:13.434
+### 2026-12-26 16:20:55.072
 CREATE TABLE null_table3(id int not null, num int nullable);
-### 2026-12-26 16:14:13.441
+### 2026-12-26 16:20:55.079
 INSERT INTO null_table3 VALUES (1, null);
-### 2026-12-26 16:14:13.442
+### 2026-12-26 16:20:55.080
 INSERT INTO null_table3 VALUES (2, null);
-### 2026-12-26 16:14:13.443
+### 2026-12-26 16:20:55.081
 SELECT count(num) FROM null_table3;
-### 2026-12-26 16:14:13.443
+### 2026-12-26 16:20:55.082
 SELECT min(num) FROM null_table3;
-### 2026-12-26 16:14:13.444
+### 2026-12-26 16:20:55.083
 SELECT max(num) FROM null_table3;
-### 2026-12-26 16:14:13.445
+### 2026-12-26 16:20:55.084
 SELECT avg(num) FROM null_table3;
-### 2026-12-26 16:14:13.446
+### 2026-12-26 16:20:55.085
 exit;

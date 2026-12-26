@@ -158,7 +158,7 @@ struct AttrInfoSqlNode
   AttrType type;    ///< Type of attribute
   string   name;    ///< Attribute name
   size_t   length;  ///< Length of attribute
-  bool     nullable = true;  ///< 是否允许 NULL
+  bool     nullable = false;  ///< 默认 NOT NULL，只有显式 NULL / NULLABLE 才允许空值
 };
 
 /**
