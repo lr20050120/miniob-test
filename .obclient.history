@@ -124,40 +124,6 @@ SELECT avg(addr) FROM aggregation_func;
 SELECT num,count(*) FROM aggregation_func;
 ### 2026-12-25 18:58:26.578
 SELECT max(min(num)) FROM aggregation_func;
-### 2026-12-25 18:58:29.133
-CREATE TABLE date_table(id int, u_date date);
-### 2026-12-25 18:58:29.281
-CREATE INDEX index_id on date_table(u_date);
-### 2026-12-25 18:58:29.286
-INSERT INTO date_table VALUES (1,'2020-01-21');
-### 2026-12-25 18:58:29.287
-INSERT INTO date_table VALUES (2,'2020-10-21');
-### 2026-12-25 18:58:29.287
-INSERT INTO date_table VALUES (3,'2020-1-01');
-### 2026-12-25 18:58:29.288
-INSERT INTO date_table VALUES (4,'2020-01-1');
-### 2026-12-25 18:58:29.288
-INSERT INTO date_table VALUES (5,'2019-12-21');
-### 2026-12-25 18:58:29.288
-INSERT INTO date_table VALUES (6,'2016-2-29');
-### 2026-12-25 18:58:29.288
-INSERT INTO date_table VALUES (7,'1970-1-1');
-### 2026-12-25 18:58:29.288
-INSERT INTO date_table VALUES (8,'2000-01-01');
-### 2026-12-25 18:58:29.288
-INSERT INTO date_table VALUES (9,'2038-1-19');
-### 2026-12-25 18:58:29.289
-SELECT * FROM date_table WHERE u_date>'2020-1-20';
-### 2026-12-25 18:58:29.290
-SELECT * FROM date_table WHERE u_date<'2019-12-31';
-### 2026-12-25 18:58:29.290
-SELECT * FROM date_table WHERE u_date='2020-1-1';
-### 2026-12-25 18:58:29.290
-DELETE FROM date_table WHERE u_date>'2012-2-29';
-### 2026-12-25 18:58:29.291
-SELECT * FROM date_table;
-### 2026-12-25 18:58:29.291
-SELECT * FROM date_table WHERE u_date='2017-2-29';
 ### 2026-12-25 18:58:31.782
 CREATE TABLE Drop_table_1(id int, t_name char);
 ### 2026-12-25 18:58:31.970
@@ -1998,3 +1964,37 @@ calc "123" + 4;
 calc "abc" + 4;
 ### 2026-12-25 19:08:26.519
 exit;
+### 2026-12-26 15:26:24.363
+CREATE TABLE date_table(id int, u_date date);
+### 2026-12-26 15:26:24.617
+CREATE INDEX index_id on date_table(u_date);
+### 2026-12-26 15:26:24.623
+INSERT INTO date_table VALUES (1,'2020-01-21');
+### 2026-12-26 15:26:24.626
+INSERT INTO date_table VALUES (2,'2020-10-21');
+### 2026-12-26 15:26:24.627
+INSERT INTO date_table VALUES (3,'2020-1-01');
+### 2026-12-26 15:26:24.627
+INSERT INTO date_table VALUES (4,'2020-01-1');
+### 2026-12-26 15:26:24.628
+INSERT INTO date_table VALUES (5,'2019-12-21');
+### 2026-12-26 15:26:24.628
+INSERT INTO date_table VALUES (6,'2016-2-29');
+### 2026-12-26 15:26:24.628
+INSERT INTO date_table VALUES (7,'1970-1-1');
+### 2026-12-26 15:26:24.628
+INSERT INTO date_table VALUES (8,'2000-01-01');
+### 2026-12-26 15:26:24.629
+INSERT INTO date_table VALUES (9,'2038-1-19');
+### 2026-12-26 15:26:24.629
+SELECT * FROM date_table WHERE u_date>'2020-1-20';
+### 2026-12-26 15:26:24.630
+SELECT * FROM date_table WHERE u_date<'2019-12-31';
+### 2026-12-26 15:26:24.630
+SELECT * FROM date_table WHERE u_date='2020-1-1';
+### 2026-12-26 15:26:24.631
+DELETE FROM date_table WHERE u_date>'2012-2-29';
+### 2026-12-26 15:26:24.631
+SELECT * FROM date_table;
+### 2026-12-26 15:26:24.631
+SELECT * FROM date_table WHERE u_date='2017-2-29';

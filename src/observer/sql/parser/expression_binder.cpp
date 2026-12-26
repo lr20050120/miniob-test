@@ -34,14 +34,22 @@ Table *BinderContext::find_table(const char *table_name) const
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-static void wildcard_fields(Table *table, vector<unique_ptr<Expression>> &expressions)
+static string field_display_name(Table *table, const FieldMeta *field, bool qualify_for_join)
+{
+  if (qualify_for_join) {
+    return string(table->name()) + "." + field->name();
+  }
+  return field->name();
+}
+
+static void wildcard_fields(Table *table, vector<unique_ptr<Expression>> &expressions, bool qualify_for_join)
 {
   const TableMeta &table_meta = table->table_meta();
   const int        field_num  = table_meta.field_num();
   for (int i = table_meta.sys_field_num(); i < field_num; i++) {
     Field      field(table, table_meta.field(i));
     FieldExpr *field_expr = new FieldExpr(field);
-    field_expr->set_name(field.field_name());
+    field_expr->set_name(field_display_name(table, table_meta.field(i), qualify_for_join));
     expressions.emplace_back(field_expr);
   }
 }
@@ -135,7 +143,7 @@ RC ExpressionBinder::bind_star_expression(
   }
 
   for (Table *table : tables_to_wildcard) {
-    wildcard_fields(table, bound_expressions);
+    wildcard_fields(table, bound_expressions, context_.query_tables().size() > 1);
   }
 
   return RC::SUCCESS;
@@ -170,7 +178,7 @@ RC ExpressionBinder::bind_unbound_field_expression(
   }
 
   if (0 == strcmp(field_name, "*")) {
-    wildcard_fields(table, bound_expressions);
+    wildcard_fields(table, bound_expressions, context_.query_tables().size() > 1);
   } else {
     const FieldMeta *field_meta = table->table_meta().field(field_name);
     if (nullptr == field_meta) {
@@ -180,7 +188,8 @@ RC ExpressionBinder::bind_unbound_field_expression(
 
     Field      field(table, field_meta);
     FieldExpr *field_expr = new FieldExpr(field);
-    field_expr->set_name(field_name);
+    // 多表结果集用 TABLE.COLUMN 作为列头，避免同名字段无法区分。
+    field_expr->set_name(field_display_name(table, field_meta, context_.query_tables().size() > 1));
     bound_expressions.emplace_back(field_expr);
   }
 
@@ -296,13 +305,27 @@ RC ExpressionBinder::coerce_for_comparison(unique_ptr<Expression> &left, unique_
 
   int left_to_right  = DataType::type_instance(left_type)->cast_cost(right_type);
   int right_to_left  = DataType::type_instance(right_type)->cast_cost(left_type);
-  if (left_to_right <= right_to_left && left_to_right != INT32_MAX) {
-    left = make_unique<CastExpr>(std::move(left), right_type);
+  auto cast_one = [](unique_ptr<Expression> &side, AttrType target) -> RC {
+    if (side->type() == ExprType::VALUE) {
+      // 常量在这里立即转换：非法日期等值应在绑定阶段报错，而不是扫描到
+      // 第一行后才返回执行错误（那会导致协议层关闭连接）。
+      Value source = static_cast<ValueExpr *>(side.get())->get_value();
+      Value converted;
+      RC rc = Value::cast_to(source, target, converted);
+      if (OB_FAIL(rc)) {
+        return rc;
+      }
+      side = make_unique<ValueExpr>(converted);
+      return RC::SUCCESS;
+    }
+    side = make_unique<CastExpr>(std::move(side), target);
     return RC::SUCCESS;
+  };
+  if (left_to_right <= right_to_left && left_to_right != INT32_MAX) {
+    return cast_one(left, right_type);
   }
   if (right_to_left < left_to_right && right_to_left != INT32_MAX) {
-    right = make_unique<CastExpr>(std::move(right), left_type);
-    return RC::SUCCESS;
+    return cast_one(right, left_type);
   }
   LOG_WARN("unsupported comparison between %s and %s", attr_type_to_string(left_type), attr_type_to_string(right_type));
   return RC::UNSUPPORTED;
