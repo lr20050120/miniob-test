@@ -65,6 +65,7 @@ UnboundAggregateExpr *create_aggregate_expression(const char *aggregate_name,
 //标识tokens
 %token  SEMICOLON
         NULL_T
+        NULLABLE
         IS
         NOT
         BY
@@ -412,6 +413,7 @@ nullable_opt:
     /* 默认允许 NULL */
     { $$ = 1; }
     | NULL_T { $$ = 1; }
+    | NULLABLE { $$ = 1; }
     | NOT NULL_T { $$ = 0; }
     ;
 number:
