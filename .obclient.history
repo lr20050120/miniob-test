@@ -1,0 +1,2000 @@
+### 2026-12-25 18:58:21.081
+insert into t_group_by_2 values(4, 20);
+### 2026-12-25 18:58:21.082
+select id, avg(score) from t_group_by group by id;
+### 2026-12-25 18:58:21.084
+select name, min(id), max(score) from t_group_by group by name;
+### 2026-12-25 18:58:21.084
+select id, name, avg(score) from t_group_by group by id, name;
+### 2026-12-25 18:58:21.084
+select id, avg(score) from t_group_by where id>2 group by id;
+### 2026-12-25 18:58:21.085
+select name, count(id), max(score) from t_group_by where name > 'a' and id>=0 group by name;
+### 2026-12-25 18:58:21.085
+select t_group_by.id, t_group_by.name, avg(t_group_by.score), avg(t_group_by_2.age) from t_group_by, t_group_by_2 where t_group_by.id=t_group_by_2.id group by t_group_by.id, t_group_by.name;
+### 2026-12-25 18:58:23.661
+CREATE TABLE Update_table_1(id int, t_name char, col1 int, col2 int);
+### 2026-12-25 18:58:23.833
+CREATE INDEX index_id on Update_table_1(id);
+### 2026-12-25 18:58:23.839
+INSERT INTO Update_table_1 VALUES (1,'N1',1,1);
+### 2026-12-25 18:58:23.840
+INSERT INTO Update_table_1 VALUES (2,'N2',1,1);
+### 2026-12-25 18:58:23.840
+INSERT INTO Update_table_1 VALUES (3,'N3',2,1);
+### 2026-12-25 18:58:23.841
+UPDATE Update_table_1 SET t_name='N01' WHERE id=1;
+### 2026-12-25 18:58:23.843
+UPDATE Update_table_1 SET col2=0 WHERE col1=1;
+### 2026-12-25 18:58:23.843
+UPDATE Update_table_1 SET id=4 WHERE t_name='N3';
+### 2026-12-25 18:58:23.844
+UPDATE Update_table_1 SET col1=0;
+### 2026-12-25 18:58:23.844
+UPDATE Update_table_1 SET t_name='N02' WHERE col1=0 AND col2=0;
+### 2026-12-25 18:58:23.845
+UPDATE Update_table_2 SET t_name='N01' WHERE id=1;
+### 2026-12-25 18:58:23.845
+UPDATE Update_table_1 SET t_name_false='N01' WHERE id=1;
+### 2026-12-25 18:58:23.845
+UPDATE Update_table_1 SET t_name='N01' WHERE id_false=1;
+### 2026-12-25 18:58:23.845
+UPDATE Update_table_1 SET t_name='N01' WHERE id=100;
+### 2026-12-25 18:58:23.845
+SELECT * FROM Update_table_1;
+### 2026-12-25 18:58:23.845
+UPDATE Update_table_1 SET col1='N01' WHERE id=1;
+### 2026-12-25 18:58:23.846
+SELECT id FROM Update_table_1 WHERE id=3;
+### 2026-12-25 18:58:23.846
+SELECT id FROM Update_table_1 WHERE id=4;
+### 2026-12-25 18:58:23.846
+UPDATE Update_table_1 SET id=5 WHERE id=4;
+### 2026-12-25 18:58:23.847
+SELECT id FROM Update_table_1 WHERE id=5;
+### 2026-12-25 18:58:26.346
+CREATE TABLE aggregation_func(id int, num int, price float, addr char, birthday date);
+### 2026-12-25 18:58:26.566
+INSERT INTO aggregation_func VALUES (1, 18, 10.0, 'abc', '2020-01-01');
+### 2026-12-25 18:58:26.568
+INSERT INTO aggregation_func VALUES (2, 15, 20.0, 'abc', '2010-01-11');
+### 2026-12-25 18:58:26.568
+INSERT INTO aggregation_func VALUES (3, 12, 30.0, 'def', '2021-01-21');
+### 2026-12-25 18:58:26.568
+INSERT INTO aggregation_func VALUES (4, 15, 30.0, 'dei', '2021-01-31');
+### 2026-12-25 18:58:26.569
+SELECT count(*) FROM aggregation_func;
+### 2026-12-25 18:58:26.572
+SELECT count(num) FROM aggregation_func;
+### 2026-12-25 18:58:26.572
+SELECT min(num) FROM aggregation_func;
+### 2026-12-25 18:58:26.573
+SELECT min(price) FROM aggregation_func;
+### 2026-12-25 18:58:26.573
+SELECT min(addr) FROM aggregation_func;
+### 2026-12-25 18:58:26.573
+SELECT max(num) FROM aggregation_func;
+### 2026-12-25 18:58:26.574
+SELECT max(price) FROM aggregation_func;
+### 2026-12-25 18:58:26.574
+SELECT max(addr) FROM aggregation_func;
+### 2026-12-25 18:58:26.574
+SELECT avg(num) FROM aggregation_func;
+### 2026-12-25 18:58:26.574
+SELECT avg(price) FROM aggregation_func;
+### 2026-12-25 18:58:26.574
+SELECT min(*) FROM aggregation_func;
+### 2026-12-25 18:58:26.575
+SELECT max(*) FROM aggregation_func;
+### 2026-12-25 18:58:26.575
+SELECT avg(*) FROM aggregation_func;
+### 2026-12-25 18:58:26.575
+SELECT count(*,num) FROM aggregation_func;
+### 2026-12-25 18:58:26.575
+SELECT min(num,price) FROM aggregation_func;
+### 2026-12-25 18:58:26.575
+SELECT max(num,price) FROM aggregation_func;
+### 2026-12-25 18:58:26.575
+SELECT avg(num,price) FROM aggregation_func;
+### 2026-12-25 18:58:26.575
+SELECT count() FROM aggregation_func;
+### 2026-12-25 18:58:26.576
+SELECT min() FROM aggregation_func;
+### 2026-12-25 18:58:26.576
+SELECT max() FROM aggregation_func;
+### 2026-12-25 18:58:26.576
+SELECT avg() FROM aggregation_func;
+### 2026-12-25 18:58:26.576
+SELECT count(id2) FROM aggregation_func;
+### 2026-12-25 18:58:26.576
+SELECT min(id2) FROM aggregation_func;
+### 2026-12-25 18:58:26.576
+SELECT max(id2) FROM aggregation_func;
+### 2026-12-25 18:58:26.576
+SELECT avg(id2) FROM aggregation_func;
+### 2026-12-25 18:58:26.577
+SELECT min(num),max(num),avg(num) FROM aggregation_func;
+### 2026-12-25 18:58:26.577
+SELECT count(1),min(birthday),max(birthday),avg(price) FROM aggregation_func WHERE id>2;
+### 2026-12-25 18:58:26.577
+SELECT count(*),min(num),max(num),avg(num) FROM aggregation_func WHERE id<0;
+### 2026-12-25 18:58:26.578
+SELECT avg(addr) FROM aggregation_func;
+### 2026-12-25 18:58:26.578
+SELECT num,count(*) FROM aggregation_func;
+### 2026-12-25 18:58:26.578
+SELECT max(min(num)) FROM aggregation_func;
+### 2026-12-25 18:58:29.133
+CREATE TABLE date_table(id int, u_date date);
+### 2026-12-25 18:58:29.281
+CREATE INDEX index_id on date_table(u_date);
+### 2026-12-25 18:58:29.286
+INSERT INTO date_table VALUES (1,'2020-01-21');
+### 2026-12-25 18:58:29.287
+INSERT INTO date_table VALUES (2,'2020-10-21');
+### 2026-12-25 18:58:29.287
+INSERT INTO date_table VALUES (3,'2020-1-01');
+### 2026-12-25 18:58:29.288
+INSERT INTO date_table VALUES (4,'2020-01-1');
+### 2026-12-25 18:58:29.288
+INSERT INTO date_table VALUES (5,'2019-12-21');
+### 2026-12-25 18:58:29.288
+INSERT INTO date_table VALUES (6,'2016-2-29');
+### 2026-12-25 18:58:29.288
+INSERT INTO date_table VALUES (7,'1970-1-1');
+### 2026-12-25 18:58:29.288
+INSERT INTO date_table VALUES (8,'2000-01-01');
+### 2026-12-25 18:58:29.288
+INSERT INTO date_table VALUES (9,'2038-1-19');
+### 2026-12-25 18:58:29.289
+SELECT * FROM date_table WHERE u_date>'2020-1-20';
+### 2026-12-25 18:58:29.290
+SELECT * FROM date_table WHERE u_date<'2019-12-31';
+### 2026-12-25 18:58:29.290
+SELECT * FROM date_table WHERE u_date='2020-1-1';
+### 2026-12-25 18:58:29.290
+DELETE FROM date_table WHERE u_date>'2012-2-29';
+### 2026-12-25 18:58:29.291
+SELECT * FROM date_table;
+### 2026-12-25 18:58:29.291
+SELECT * FROM date_table WHERE u_date='2017-2-29';
+### 2026-12-25 18:58:31.782
+CREATE TABLE Drop_table_1(id int, t_name char);
+### 2026-12-25 18:58:31.970
+DROP TABLE Drop_table_1;
+### 2026-12-25 18:58:31.973
+CREATE TABLE Drop_table_2(id int, t_name char);
+### 2026-12-25 18:58:31.976
+INSERT INTO Drop_table_2 VALUES (1,'OB');
+### 2026-12-25 18:58:31.977
+DROP TABLE Drop_table_2;
+### 2026-12-25 18:58:31.985
+DROP TABLE Drop_table_3;
+### 2026-12-25 18:58:31.989
+INSERT INTO Drop_table_3 VALUES (1,'OB');
+### 2026-12-25 18:58:31.989
+DELETE FROM Drop_table_3 WHERE id = 3;
+### 2026-12-25 18:58:31.989
+CREATE TABLE Drop_table_3(id int, t_name char);
+### 2026-12-25 18:58:31.992
+SELECT * FROM Drop_table_3;
+### 2026-12-25 18:58:31.992
+CREATE TABLE Drop_table_4(id int, t_name char);
+### 2026-12-25 18:58:31.998
+DROP TABLE Drop_table_4;
+### 2026-12-25 18:58:31.998
+DROP TABLE Drop_table_4_1;
+### 2026-12-25 18:58:32.002
+DROP TABLE Drop_table_5;
+### 2026-12-25 18:58:32.004
+CREATE TABLE Drop_table_5(id int, t_name char);
+### 2026-12-25 18:58:32.008
+SELECT * FROM Drop_table_5;
+### 2026-12-25 18:58:32.008
+CREATE TABLE Drop_table_6(id int, t_name char);
+### 2026-12-25 18:58:32.011
+CREATE INDEX index_id on Drop_table_6(id);
+### 2026-12-25 18:58:32.016
+INSERT INTO Drop_table_6 VALUES (1,'OB');
+### 2026-12-25 18:58:32.017
+DROP TABLE Drop_table_6;
+### 2026-12-25 18:58:32.020
+CREATE TABLE Drop_table_6(id int);
+### 2026-12-25 18:58:32.024
+CREATE INDEX index_id ON Drop_table_6(id);
+### 2026-12-25 18:58:32.028
+SELECT * FROM Drop_table_6;
+### 2026-12-25 18:58:34.458
+CREATE TABLE batch_t(id int, amount float, name char(8), birthday date);
+### 2026-12-25 18:58:34.653
+CREATE INDEX batch_id ON batch_t(id);
+### 2026-12-25 18:58:34.660
+INSERT INTO batch_t VALUES (1,1.5,'first','2020-2-29'),(2,2,'second','2021-2-28');
+### 2026-12-25 18:58:34.663
+INSERT INTO batch_t VALUES (3,3.25,'third','2022-1-1');
+### 2026-12-25 18:58:34.664
+SELECT * FROM batch_t;
+### 2026-12-25 18:58:34.665
+SELECT name FROM batch_t WHERE id=2;
+### 2026-12-25 18:58:34.666
+INSERT INTO batch_t VALUES (4,4,'four','2023-1-1'),(5,5,'five','2023-2-29');
+### 2026-12-25 18:58:34.666
+INSERT INTO batch_t VALUES (6,6,'six','2023-1-1'),(7,7);
+### 2026-12-25 18:58:34.667
+INSERT INTO batch_t VALUES (8,8,'eight','2023-1-1'),('bad',9,'nine','2023-1-1');
+### 2026-12-25 18:58:34.667
+SELECT count(*),max(id) FROM batch_t;
+### 2026-12-25 18:58:34.667
+SELECT id FROM batch_t WHERE id=4;
+### 2026-12-25 18:58:34.668
+DROP TABLE batch_t;
+### 2026-12-25 18:58:37.275
+CREATE TABLE unique_table(id int, col1 int, col2 int);
+### 2026-12-25 18:58:37.564
+INSERT INTO unique_table VALUES (1,1,1);
+### 2026-12-25 18:58:37.570
+INSERT INTO unique_table VALUES (2,1,1);
+### 2026-12-25 18:58:37.571
+CREATE UNIQUE INDEX index_id on unique_table(id);
+### 2026-12-25 18:58:37.571
+INSERT INTO unique_table VALUES (3,2,1);
+### 2026-12-25 18:58:37.571
+INSERT INTO unique_table VALUES (1,2,1);
+### 2026-12-25 18:58:37.573
+UPDATE unique_table SET col1=3 WHERE id=2;
+### 2026-12-25 18:58:37.573
+CREATE UNIQUE INDEX by_col ON unique_table(col1);
+### 2026-12-25 18:58:37.578
+INSERT INTO unique_table VALUES (4,4,1),(5,3,2);
+### 2026-12-25 18:58:37.578
+INSERT INTO unique_table VALUES (4,4,1),(4,5,2);
+### 2026-12-25 18:58:37.578
+UPDATE unique_table SET id=2 WHERE id=1;
+### 2026-12-25 18:58:37.578
+UPDATE unique_table SET id=8 WHERE col2=1;
+### 2026-12-25 18:58:37.579
+UPDATE unique_table SET id=1 WHERE id=1;
+### 2026-12-25 18:58:37.579
+SELECT * FROM unique_table;
+### 2026-12-25 18:58:37.579
+DELETE FROM unique_table WHERE id=1;
+### 2026-12-25 18:58:37.579
+INSERT INTO unique_table VALUES (1,1,9),(4,4,9);
+### 2026-12-25 18:58:37.580
+SELECT count(*) FROM unique_table;
+### 2026-12-25 18:58:37.580
+DROP TABLE unique_table;
+### 2026-12-25 18:58:37.584
+CREATE TABLE keys_t(code char(4), d date);
+### 2026-12-25 18:58:37.588
+CREATE UNIQUE INDEX by_code ON keys_t(code);
+### 2026-12-25 18:58:37.591
+CREATE UNIQUE INDEX by_day ON keys_t(d);
+### 2026-12-25 18:58:37.595
+INSERT INTO keys_t VALUES ('a','2020-1-1'),('abcd','2020-1-2');
+### 2026-12-25 18:58:37.596
+INSERT INTO keys_t VALUES ('a','2020-1-3');
+### 2026-12-25 18:58:37.596
+INSERT INTO keys_t VALUES ('abcd','2020-1-4');
+### 2026-12-25 18:58:37.596
+INSERT INTO keys_t VALUES ('b','2020-01-02');
+### 2026-12-25 18:58:37.596
+UPDATE keys_t SET d='2020-1-1' WHERE code='abcd';
+### 2026-12-25 18:58:37.597
+SELECT count(*),max(d) FROM keys_t;
+### 2026-12-25 18:58:37.597
+DROP TABLE keys_t;
+### 2026-12-25 19:00:15.018
+select id,-col2 from exp_table;
+### 2026-12-25 19:02:13.057
+create table exp_table(id int, col1 int, col2 int, col3 float, col4 float);
+### 2026-12-25 19:02:13.233
+insert into exp_table VALUES (1, 1, 1, 1.0, 1.5);
+### 2026-12-25 19:02:13.234
+insert into exp_table VALUES (2, 2, -2, 5.5, 1.0);
+### 2026-12-25 19:02:13.234
+insert into exp_table VALUES (3, 3, 4, 5.0, 4.0);
+### 2026-12-25 19:02:13.235
+select * from exp_table where 1 = 5/4;
+### 2026-12-25 19:02:13.236
+select * from exp_table where col1-2 > 0;
+### 2026-12-25 19:02:13.236
+select * from exp_table where 2+col2 < 1;
+### 2026-12-25 19:02:13.236
+select * from exp_table where col1*col2 < 0;
+### 2026-12-25 19:02:13.237
+select * from exp_table where 5/4 = 1;
+### 2026-12-25 19:02:13.237
+select * from exp_table where 0 < col1-2;
+### 2026-12-25 19:02:13.237
+select * from exp_table where 1.0 > 2+col2;
+### 2026-12-25 19:02:13.237
+select * from exp_table where -0 < col1-col2;
+### 2026-12-25 19:02:13.237
+select * from exp_table where 0 < -2+col1;
+### 2026-12-25 19:02:13.238
+select * from exp_table where 1+1 = 2*1.0;
+### 2026-12-25 19:02:13.238
+select * from exp_table where 5/4*8 < 4+col2*col3/2;
+### 2026-12-25 19:02:13.238
+select * from exp_table where 5/4*8 < (4+col2)*col3/2;
+### 2026-12-25 19:02:13.239
+select id,-(col2*(-1)+1)+(col4+2)*(col1+col3*2),(4+col2)*col3/2 from exp_table where -(col2*(-1)+1)+(col4+2)*(col1+col3*2) > (4+col2)*col3/2;
+### 2026-12-25 19:02:13.239
+select id,col1,col2,col3,col4,6-(col2*(1+col1))+(col4+2)/(1+col1*4+col3*2) from exp_table where 6-(col2*(1+col1))+(col4+2)/(1+col1*4+col3*2) > 5;
+### 2026-12-25 19:02:13.239
+select id,col1,col2,col3,col4,3*col1/(col2+2) from exp_table where 3*col1/(col2+2) > 1;
+### 2026-12-25 19:02:13.240
+select id,3*col1/(col2+2) from exp_table where 3*col1/(col2+2)+1/0 > 1;
+### 2026-12-25 19:02:13.240
+select * from exp_table where 1/0 = 1/0;
+### 2026-12-25 19:02:13.240
+create table exp_table2(id int, col1 int);
+### 2026-12-25 19:02:13.243
+insert into exp_table2 VALUES (1, 1);
+### 2026-12-25 19:02:13.244
+insert into exp_table2 VALUES (2, 3);
+### 2026-12-25 19:02:13.244
+select exp_table.id,3*exp_table2.col1/(exp_table.col2+2) from exp_table,exp_table2 where 3*exp_table2.col1/(exp_table.col2+2)>1;
+### 2026-12-25 19:03:00.663
+INSERT INTO nt VALUES (1,10,'2020-01-01'),(2,NULL,NULL),(3,10,'2021-01-01'),(4,NULL,NULL);
+### 2026-12-25 19:03:00.671
+SELECT id,v FROM nt WHERE id = 1;
+### 2026-12-25 19:03:00.679
+INSERT INTO t2 VALUES (1),(NULL);
+### 2026-12-25 19:03:00.679
+SELECT a FROM t1 WHERE a IN (SELECT b FROM t2) ORDER BY a;
+### 2026-12-25 19:03:00.680
+SELECT a FROM t1 WHERE a NOT IN (SELECT b FROM t2) ORDER BY a;
+### 2026-12-25 19:03:00.680
+SELECT a FROM t1 WHERE a <> (SELECT max(b) FROM t2) ORDER BY a;
+### 2026-12-25 19:03:00.681
+SELECT a, (SELECT count(*) FROM t2) FROM t1 ORDER BY a;
+### 2026-12-25 19:03:00.685
+SELECT a FROM t1 WHERE a IN (SELECT b FROM t2 INNER JOIN t3 ON t2.b = t3.c) ORDER BY a;
+### 2026-12-25 19:03:00.685
+CREATE TABLE t4(a int, b int);
+### 2026-12-25 19:03:00.690
+INSERT INTO t4 VALUES (1,1),(2,2);
+### 2026-12-25 19:03:00.690
+SELECT a FROM t4 ORDER BY b DESC;
+### 2026-12-25 19:03:00.691
+SELECT a FROM t4 ORDER BY a + b DESC;
+### 2026-12-25 19:03:13.374
+INSERT INTO t1 VALUES (1),(2);
+### 2026-12-25 19:03:13.375
+INSERT INTO t2 VALUES (1),(2);
+### 2026-12-25 19:03:13.376
+SELECT a FROM t1 WHERE a IN (SELECT b FROM t2 INNER JOIN t3 ON t2.b = t3.c);
+### 2026-12-25 19:05:20.727
+CREATE TABLE nt(id int not null, v int null, d date null);
+### 2026-12-25 19:05:20.998
+INSERT INTO nt VALUES (1,10,'2020-01-01'),(2,NULL,NULL),(3,20,'2021-01-01'),(4,NULL,NULL);
+### 2026-12-25 19:05:21.000
+CREATE UNIQUE INDEX ux_v ON nt(v);
+### 2026-12-25 19:05:21.006
+INSERT INTO nt VALUES (5,10,'2022-01-01');
+### 2026-12-25 19:05:21.006
+INSERT INTO nt VALUES (6,NULL,'2022-01-01');
+### 2026-12-25 19:05:21.006
+UPDATE nt SET v = NULL WHERE id = 1;
+### 2026-12-25 19:05:21.007
+UPDATE nt SET id = NULL WHERE id = 3;
+### 2026-12-25 19:05:21.007
+INSERT INTO nt VALUES (7,10,'2023-01-01');
+### 2026-12-25 19:05:21.008
+SELECT id,v FROM nt ORDER BY v ASC, id ASC;
+### 2026-12-25 19:05:21.008
+SELECT id,v FROM nt ORDER BY v DESC, id ASC;
+### 2026-12-25 19:05:21.008
+SELECT id FROM nt WHERE v = NULL;
+### 2026-12-25 19:05:21.009
+SELECT id FROM nt WHERE v IS NULL ORDER BY id;
+### 2026-12-25 19:05:21.009
+CREATE TABLE t1(a int);
+### 2026-12-25 19:05:21.012
+CREATE TABLE t2(b int);
+### 2026-12-25 19:05:21.015
+CREATE TABLE t3(c int);
+### 2026-12-25 19:05:21.019
+INSERT INTO t1 VALUES (1),(2),(NULL);
+### 2026-12-25 19:05:21.019
+INSERT INTO t2 VALUES (1),(2),(NULL);
+### 2026-12-25 19:05:21.019
+INSERT INTO t3 VALUES (1);
+### 2026-12-25 19:05:21.020
+SELECT a FROM t1 WHERE a IN (SELECT t2.b FROM t2 INNER JOIN t3 ON t2.b = t3.c) ORDER BY a;
+### 2026-12-25 19:05:21.020
+SELECT a FROM t1 WHERE a IN (SELECT b FROM t2 WHERE b IN (SELECT b FROM t2)) ORDER BY a;
+### 2026-12-25 19:05:28.080
+SELECT id,v FROM nt ORDER BY id;
+### 2026-12-25 19:08:04.143
+CREATE TABLE dt(id int not null, v int null);
+### 2026-12-25 19:08:04.591
+INSERT INTO dt VALUES (1,NULL),(2,10),(3,NULL),(4,20);
+### 2026-12-25 19:08:04.596
+CREATE INDEX ix_v ON dt(v);
+### 2026-12-25 19:08:04.604
+SELECT id FROM dt WHERE v = 10;
+### 2026-12-25 19:08:04.605
+UPDATE dt SET v = NULL WHERE id = 2;
+### 2026-12-25 19:08:04.605
+SELECT id,v FROM dt ORDER BY id;
+### 2026-12-25 19:08:04.606
+DELETE FROM dt WHERE v IS NULL;
+### 2026-12-25 19:08:04.606
+DELETE FROM dt WHERE v = NULL;
+### 2026-12-25 19:08:04.606
+SELECT count(*) FROM dt;
+### 2026-12-25 19:08:04.606
+UPDATE dt SET v = 20 WHERE v IS NOT NULL;
+### 2026-12-25 19:08:04.607
+SELECT id,v FROM dt ORDER BY v;
+### 2026-12-25 19:08:10.713
+CREATE TABLE null_table(id int not null, num int null, price float not null, birthday date null);
+### 2026-12-25 19:08:11.247
+CREATE TABLE null_table2(id int not null, num int null, price float not null, birthday date null);
+### 2026-12-25 19:08:11.250
+CREATE INDEX index_num on null_table(num);
+### 2026-12-25 19:08:11.255
+INSERT INTO null_table VALUES (1, 18, 10.0, '2020-01-01');
+### 2026-12-25 19:08:11.256
+INSERT INTO null_table VALUES (2, null, 20.0, '2010-01-11');
+### 2026-12-25 19:08:11.257
+INSERT INTO null_table VALUES (3, 12, 30.0, null);
+### 2026-12-25 19:08:11.257
+INSERT INTO null_table VALUES (4, 15, 30.0, '2021-01-31');
+### 2026-12-25 19:08:11.258
+INSERT INTO null_table2 VALUES (1, 18, 30.0, '2021-01-31');
+### 2026-12-25 19:08:11.258
+INSERT INTO null_table2 VALUES (2, null, 40.0, null);
+### 2026-12-25 19:08:11.258
+INSERT INTO null_table VALUES (5, 15, null, '2021-01-31');
+### 2026-12-25 19:08:11.258
+INSERT INTO null_table VALUES (null, 15, 30.0, '2021-01-31');
+### 2026-12-25 19:08:11.258
+SELECT * FROM null_table;
+### 2026-12-25 19:08:11.260
+SELECT * FROM null_table where 1 is null;
+### 2026-12-25 19:08:11.260
+SELECT * FROM null_table where 1 is not null;
+### 2026-12-25 19:08:11.260
+SELECT * FROM null_table where null=1;
+### 2026-12-25 19:08:11.260
+SELECT * FROM null_table where 1=null;
+### 2026-12-25 19:08:11.260
+SELECT * FROM null_table where 1<>null;
+### 2026-12-25 19:08:11.261
+SELECT * FROM null_table where 1<null;
+### 2026-12-25 19:08:11.261
+SELECT * FROM null_table where 1>null;
+### 2026-12-25 19:08:11.261
+SELECT * FROM null_table where null is null;
+### 2026-12-25 19:08:11.261
+SELECT * FROM null_table where null is not null;
+### 2026-12-25 19:08:11.262
+SELECT * FROM null_table WHERE null=null;
+### 2026-12-25 19:08:11.262
+SELECT * FROM null_table WHERE null<>null;
+### 2026-12-25 19:08:11.262
+SELECT * FROM null_table WHERE null>null;
+### 2026-12-25 19:08:11.263
+SELECT * FROM null_table WHERE null<null;
+### 2026-12-25 19:08:11.263
+SELECT * FROM null_table where 'a' is null;
+### 2026-12-25 19:08:11.263
+SELECT * FROM null_table where 'a' is not null;
+### 2026-12-25 19:08:11.263
+SELECT * FROM null_table WHERE null='a';
+### 2026-12-25 19:08:11.264
+SELECT * FROM null_table WHERE 'a'=null;
+### 2026-12-25 19:08:11.264
+SELECT * FROM null_table WHERE 'a'<>null;
+### 2026-12-25 19:08:11.265
+SELECT * FROM null_table WHERE 'a'>null;
+### 2026-12-25 19:08:11.265
+SELECT * FROM null_table WHERE 'a'<null;
+### 2026-12-25 19:08:11.266
+SELECT * FROM null_table where '2021-01-31' is null;
+### 2026-12-25 19:08:11.266
+SELECT * FROM null_table where '2021-01-31' is not null;
+### 2026-12-25 19:08:11.266
+SELECT * FROM null_table WHERE null='2021-01-31';
+### 2026-12-25 19:08:11.267
+SELECT * FROM null_table WHERE '2021-01-31'=null;
+### 2026-12-25 19:08:11.267
+SELECT * FROM null_table WHERE '2021-01-31'>null;
+### 2026-12-25 19:08:11.267
+SELECT * FROM null_table WHERE '2021-01-31'<null;
+### 2026-12-25 19:08:11.268
+SELECT * FROM null_table where birthday is not null;
+### 2026-12-25 19:08:11.268
+SELECT * FROM null_table where birthday is null;
+### 2026-12-25 19:08:11.268
+SELECT * FROM null_table where birthday = null;
+### 2026-12-25 19:08:11.269
+SELECT * FROM null_table where null = birthday;
+### 2026-12-25 19:08:11.269
+SELECT * FROM null_table where birthday <> null;
+### 2026-12-25 19:08:11.269
+SELECT * FROM null_table where birthday > null;
+### 2026-12-25 19:08:11.270
+SELECT * FROM null_table where birthday < null;
+### 2026-12-25 19:08:11.270
+SELECT * FROM null_table where num is not null;
+### 2026-12-25 19:08:11.270
+SELECT * FROM null_table where num is null;
+### 2026-12-25 19:08:11.271
+SELECT * FROM null_table where num = null;
+### 2026-12-25 19:08:11.271
+SELECT * FROM null_table where null = num;
+### 2026-12-25 19:08:11.272
+SELECT * FROM null_table where num <> null;
+### 2026-12-25 19:08:11.272
+SELECT * FROM null_table where num > null;
+### 2026-12-25 19:08:11.273
+SELECT * FROM null_table where num < null;
+### 2026-12-25 19:08:11.273
+SELECT null_table.num,null_table2.num,null_table.birthday FROM null_table,null_table2 where null_table.num=null_table2.num;
+### 2026-12-25 19:08:11.273
+SELECT count(*) FROM null_table;
+### 2026-12-25 19:08:11.274
+SELECT count(price) FROM null_table;
+### 2026-12-25 19:08:11.274
+SELECT count(birthday) FROM null_table;
+### 2026-12-25 19:08:11.275
+SELECT avg(num) FROM null_table;
+### 2026-12-25 19:08:11.275
+CREATE TABLE null_table3(id int not null, num int null);
+### 2026-12-25 19:08:11.280
+INSERT INTO null_table3 VALUES (1, null);
+### 2026-12-25 19:08:11.280
+INSERT INTO null_table3 VALUES (2, null);
+### 2026-12-25 19:08:11.281
+SELECT count(num) FROM null_table3;
+### 2026-12-25 19:08:11.281
+SELECT min(num) FROM null_table3;
+### 2026-12-25 19:08:11.281
+SELECT max(num) FROM null_table3;
+### 2026-12-25 19:08:11.281
+SELECT avg(num) FROM null_table3;
+### 2026-12-25 19:08:13.937
+create table t_order_by(id int, score float, name char);
+### 2026-12-25 19:08:14.153
+create table t_order_by_2(id int, age int);
+### 2026-12-25 19:08:14.157
+insert into t_order_by values(3, 1.0, 'a');
+### 2026-12-25 19:08:14.158
+insert into t_order_by values(1, 2.0, 'b');
+### 2026-12-25 19:08:14.158
+insert into t_order_by values(4, 3.0, 'c');
+### 2026-12-25 19:08:14.158
+insert into t_order_by values(3, 2.0, 'c');
+### 2026-12-25 19:08:14.159
+insert into t_order_by values(3, 4.0, 'c');
+### 2026-12-25 19:08:14.159
+insert into t_order_by values(3, 3.0, 'd');
+### 2026-12-25 19:08:14.159
+insert into t_order_by values(3, 2.0, 'f');
+### 2026-12-25 19:08:14.159
+insert into t_order_by_2 values(1, 10);
+### 2026-12-25 19:08:14.159
+insert into t_order_by_2 values(2, 20);
+### 2026-12-25 19:08:14.160
+insert into t_order_by_2 values(3, 10);
+### 2026-12-25 19:08:14.160
+insert into t_order_by_2 values(3, 20);
+### 2026-12-25 19:08:14.160
+insert into t_order_by_2 values(3, 40);
+### 2026-12-25 19:08:14.160
+insert into t_order_by_2 values(4, 20);
+### 2026-12-25 19:08:14.160
+select * from t_order_by order by id;
+### 2026-12-25 19:08:14.163
+select * from t_order_by order by id asc;
+### 2026-12-25 19:08:14.163
+select * from t_order_by order by id desc;
+### 2026-12-25 19:08:14.163
+select * from t_order_by order by score desc;
+### 2026-12-25 19:08:14.163
+select * from t_order_by order by name desc;
+### 2026-12-25 19:08:14.164
+select * from t_order_by order by id, score, name;
+### 2026-12-25 19:08:14.164
+select * from t_order_by order by id desc, score asc, name desc;
+### 2026-12-25 19:08:14.164
+select * from t_order_by where id=3 and name>='a' order by score desc, name;
+### 2026-12-25 19:08:14.165
+select * from t_order_by,t_order_by_2 order by t_order_by.id,t_order_by.score,t_order_by.name,t_order_by_2.id,t_order_by_2.age;
+### 2026-12-25 19:08:14.165
+select * from t_order_by, t_order_by_2 where t_order_by.id=t_order_by_2.id order by t_order_by.score desc, t_order_by_2.age asc, t_order_by.id asc, t_order_by.name;
+### 2026-12-25 19:08:16.710
+CREATE TABLE ssq_1(id int, col1 int, feat1 float);
+### 2026-12-25 19:08:16.987
+CREATE TABLE ssq_2(id int, col2 int, feat2 float);
+### 2026-12-25 19:08:16.990
+CREATE TABLE ssq_3(id int, col3 int, feat3 float);
+### 2026-12-25 19:08:16.994
+INSERT INTO ssq_1 VALUES (1, 4, 11.2);
+### 2026-12-25 19:08:16.995
+INSERT INTO ssq_1 VALUES (2, 2, 12.0);
+### 2026-12-25 19:08:16.995
+INSERT INTO ssq_1 VALUES (3, 3, 13.5);
+### 2026-12-25 19:08:16.995
+INSERT INTO ssq_2 VALUES (1, 2, 13.0);
+### 2026-12-25 19:08:16.995
+INSERT INTO ssq_2 VALUES (2, 7, 10.5);
+### 2026-12-25 19:08:16.995
+INSERT INTO ssq_2 VALUES (5, 3, 12.6);
+### 2026-12-25 19:08:16.996
+select * from ssq_1 where id in (select ssq_2.id from ssq_2);
+### 2026-12-25 19:08:16.997
+select * from ssq_1 where col1 not in (select ssq_2.col2 from ssq_2);
+### 2026-12-25 19:08:16.998
+select * from ssq_1 where col1 = (select avg(ssq_2.col2) from ssq_2);
+### 2026-12-25 19:08:16.998
+select * from ssq_1 where (select avg(ssq_2.col2) from ssq_2) = col1;
+### 2026-12-25 19:08:16.998
+select * from ssq_1 where feat1 >= (select min(ssq_2.feat2) from ssq_2);
+### 2026-12-25 19:08:16.999
+select * from ssq_1 where (select min(ssq_2.feat2) from ssq_2) <= feat1;
+### 2026-12-25 19:08:16.999
+select * from ssq_1 where feat1 <= (select max(ssq_2.feat2) from ssq_2);
+### 2026-12-25 19:08:16.999
+select * from ssq_1 where (select max(ssq_2.feat2) from ssq_2) >= feat1;
+### 2026-12-25 19:08:16.999
+select * from ssq_1 where feat1 > (select min(ssq_2.feat2) from ssq_2);
+### 2026-12-25 19:08:17.000
+select * from ssq_1 where (select min(ssq_2.feat2) from ssq_2) < feat1;
+### 2026-12-25 19:08:17.000
+select * from ssq_1 where feat1 < (select max(ssq_2.feat2) from ssq_2);
+### 2026-12-25 19:08:17.000
+select * from ssq_1 where (select max(ssq_2.feat2) from ssq_2) > feat1;
+### 2026-12-25 19:08:17.001
+select * from ssq_1 where feat1 <> (select avg(ssq_2.feat2) from ssq_2);
+### 2026-12-25 19:08:17.001
+select * from ssq_1 where feat1 < (select max(ssq_2.feat2) from ssq_2 where 1=0);
+### 2026-12-25 19:08:17.001
+select * from ssq_1 where id in (select ssq_2.id from ssq_2 where 1=0);
+### 2026-12-25 19:08:17.001
+select * from ssq_1 where id not in (select ssq_2.id from ssq_2 where 1=0);
+### 2026-12-25 19:08:17.002
+select * from ssq_3 where feat3 < (select max(ssq_2.feat2) from ssq_2);
+### 2026-12-25 19:08:17.002
+select * from ssq_3 where id in (select ssq_2.id from ssq_2);
+### 2026-12-25 19:08:17.002
+select * from ssq_3 where id not in (select ssq_2.id from ssq_2);
+### 2026-12-25 19:08:17.002
+select * from ssq_1 where col1 = (select ssq_2.col2 from ssq_2);
+### 2026-12-25 19:08:17.003
+select * from ssq_1 where col1 = (select * from ssq_2);
+### 2026-12-25 19:08:17.003
+select * from ssq_1 where col1 in (select * from ssq_2);
+### 2026-12-25 19:08:17.003
+select * from ssq_1 where col1 not in (select * from ssq_2);
+### 2026-12-25 19:08:19.541
+CREATE TABLE join_table_1(id int, name char);
+### 2026-12-25 19:08:19.752
+CREATE TABLE join_table_2(id int, num int);
+### 2026-12-25 19:08:19.755
+CREATE TABLE join_table_3(id int, num2 int);
+### 2026-12-25 19:08:19.759
+create table join_table_empty_1(id int, num_empty_1 int);
+### 2026-12-25 19:08:19.762
+create table join_table_empty_2(id int, num_empty_2 int);
+### 2026-12-25 19:08:19.765
+INSERT INTO join_table_1 VALUES (1, 'a');
+### 2026-12-25 19:08:19.766
+INSERT INTO join_table_1 VALUES (2, 'b');
+### 2026-12-25 19:08:19.766
+INSERT INTO join_table_1 VALUES (3, 'c');
+### 2026-12-25 19:08:19.767
+INSERT INTO join_table_2 VALUES (1, 2);
+### 2026-12-25 19:08:19.767
+INSERT INTO join_table_2 VALUES (2, 15);
+### 2026-12-25 19:08:19.767
+INSERT INTO join_table_3 VALUES (1, 120);
+### 2026-12-25 19:08:19.768
+INSERT INTO join_table_3 VALUES (3, 800);
+### 2026-12-25 19:08:19.768
+Select * from join_table_1 inner join join_table_2 on join_table_1.id=join_table_2.id;
+### 2026-12-25 19:08:19.771
+Select join_table_1.name from join_table_1 inner join join_table_2 on join_table_1.id=join_table_2.id;
+### 2026-12-25 19:08:19.771
+Select join_table_2.num from join_table_1 inner join join_table_2 on join_table_1.id=join_table_2.id;
+### 2026-12-25 19:08:19.771
+Select * from join_table_1 inner join join_table_2 on join_table_1.id=join_table_2.id inner join join_table_3 on join_table_1.id=join_table_3.id;
+### 2026-12-25 19:08:19.772
+Select * from join_table_1 inner join join_table_2 on join_table_1.id=join_table_2.id and join_table_2.num>13 where join_table_1.name='b';
+### 2026-12-25 19:08:19.772
+Select * from join_table_1 inner join join_table_2 on join_table_1.id=join_table_2.id and join_table_2.num>13 where join_table_1.name='a';
+### 2026-12-25 19:08:19.772
+Select * from join_table_1 inner join join_table_2 on join_table_1.id=join_table_2.id and join_table_2.num>23 where join_table_1.name='b';
+### 2026-12-25 19:08:19.773
+select * from join_table_1 inner join join_table_empty_1 on join_table_1.id=join_table_empty_1.id;
+### 2026-12-25 19:08:19.773
+select * from join_table_empty_1 inner join join_table_1 on join_table_empty_1.id=join_table_1.id;
+### 2026-12-25 19:08:19.773
+select * from join_table_empty_1 inner join join_table_empty_2 on join_table_empty_1.id = join_table_empty_2.id;
+### 2026-12-25 19:08:19.773
+select * from join_table_1 inner join join_table_2 on join_table_1.id = join_table_2.id inner join join_table_empty_1 on join_table_1.id=join_table_empty_1.id;
+### 2026-12-25 19:08:19.774
+select * from join_table_empty_1 inner join join_table_1 on join_table_empty_1.id=join_table_1.id inner join join_table_2 on join_table_1.id=join_table_2.id;
+### 2026-12-25 19:08:19.774
+create table join_table_large_1(id int, num1 int);
+### 2026-12-25 19:08:19.780
+create table join_table_large_2(id int, num2 int);
+### 2026-12-25 19:08:19.784
+create table join_table_large_3(id int, num3 int);
+### 2026-12-25 19:08:19.787
+create table join_table_large_4(id int, num4 int);
+### 2026-12-25 19:08:19.791
+create table join_table_large_5(id int, num5 int);
+### 2026-12-25 19:08:19.795
+create table join_table_large_6(id int, num6 int);
+### 2026-12-25 19:08:19.799
+insert into join_table_large_1 values(1, 1);
+### 2026-12-25 19:08:19.799
+insert into join_table_large_1 values(2, 2);
+### 2026-12-25 19:08:19.799
+insert into join_table_large_1 values(3, 3);
+### 2026-12-25 19:08:19.800
+insert into join_table_large_1 values(4, 4);
+### 2026-12-25 19:08:19.800
+insert into join_table_large_1 values(5, 5);
+### 2026-12-25 19:08:19.800
+insert into join_table_large_1 values(6, 6);
+### 2026-12-25 19:08:19.800
+insert into join_table_large_1 values(7, 7);
+### 2026-12-25 19:08:19.801
+insert into join_table_large_1 values(8, 8);
+### 2026-12-25 19:08:19.801
+insert into join_table_large_1 values(9, 9);
+### 2026-12-25 19:08:19.801
+insert into join_table_large_1 values(10, 10);
+### 2026-12-25 19:08:19.801
+insert into join_table_large_1 values(11, 11);
+### 2026-12-25 19:08:19.801
+insert into join_table_large_1 values(12, 12);
+### 2026-12-25 19:08:19.802
+insert into join_table_large_1 values(13, 13);
+### 2026-12-25 19:08:19.802
+insert into join_table_large_1 values(14, 14);
+### 2026-12-25 19:08:19.802
+insert into join_table_large_1 values(15, 15);
+### 2026-12-25 19:08:19.803
+insert into join_table_large_1 values(16, 16);
+### 2026-12-25 19:08:19.803
+insert into join_table_large_1 values(17, 17);
+### 2026-12-25 19:08:19.803
+insert into join_table_large_1 values(18, 18);
+### 2026-12-25 19:08:19.804
+insert into join_table_large_1 values(19, 19);
+### 2026-12-25 19:08:19.805
+insert into join_table_large_1 values(20, 20);
+### 2026-12-25 19:08:19.805
+insert into join_table_large_1 values(21, 21);
+### 2026-12-25 19:08:19.806
+insert into join_table_large_1 values(22, 22);
+### 2026-12-25 19:08:19.807
+insert into join_table_large_1 values(23, 23);
+### 2026-12-25 19:08:19.807
+insert into join_table_large_1 values(24, 24);
+### 2026-12-25 19:08:19.808
+insert into join_table_large_1 values(25, 25);
+### 2026-12-25 19:08:19.808
+insert into join_table_large_1 values(26, 26);
+### 2026-12-25 19:08:19.809
+insert into join_table_large_1 values(27, 27);
+### 2026-12-25 19:08:19.809
+insert into join_table_large_1 values(28, 28);
+### 2026-12-25 19:08:19.810
+insert into join_table_large_1 values(29, 29);
+### 2026-12-25 19:08:19.810
+insert into join_table_large_1 values(30, 30);
+### 2026-12-25 19:08:19.811
+insert into join_table_large_1 values(31, 31);
+### 2026-12-25 19:08:19.811
+insert into join_table_large_1 values(32, 32);
+### 2026-12-25 19:08:19.812
+insert into join_table_large_1 values(33, 33);
+### 2026-12-25 19:08:19.812
+insert into join_table_large_1 values(34, 34);
+### 2026-12-25 19:08:19.813
+insert into join_table_large_1 values(35, 35);
+### 2026-12-25 19:08:19.813
+insert into join_table_large_1 values(36, 36);
+### 2026-12-25 19:08:19.814
+insert into join_table_large_1 values(37, 37);
+### 2026-12-25 19:08:19.815
+insert into join_table_large_1 values(38, 38);
+### 2026-12-25 19:08:19.815
+insert into join_table_large_1 values(39, 39);
+### 2026-12-25 19:08:19.816
+insert into join_table_large_1 values(40, 40);
+### 2026-12-25 19:08:19.816
+insert into join_table_large_1 values(41, 41);
+### 2026-12-25 19:08:19.817
+insert into join_table_large_1 values(42, 42);
+### 2026-12-25 19:08:19.817
+insert into join_table_large_1 values(43, 43);
+### 2026-12-25 19:08:19.818
+insert into join_table_large_1 values(44, 44);
+### 2026-12-25 19:08:19.818
+insert into join_table_large_1 values(45, 45);
+### 2026-12-25 19:08:19.819
+insert into join_table_large_1 values(46, 46);
+### 2026-12-25 19:08:19.819
+insert into join_table_large_1 values(47, 47);
+### 2026-12-25 19:08:19.820
+insert into join_table_large_1 values(48, 48);
+### 2026-12-25 19:08:19.820
+insert into join_table_large_1 values(49, 49);
+### 2026-12-25 19:08:19.820
+insert into join_table_large_1 values(50, 50);
+### 2026-12-25 19:08:19.820
+insert into join_table_large_1 values(51, 51);
+### 2026-12-25 19:08:19.821
+insert into join_table_large_1 values(52, 52);
+### 2026-12-25 19:08:19.821
+insert into join_table_large_1 values(53, 53);
+### 2026-12-25 19:08:19.822
+insert into join_table_large_1 values(54, 54);
+### 2026-12-25 19:08:19.822
+insert into join_table_large_1 values(55, 55);
+### 2026-12-25 19:08:19.822
+insert into join_table_large_1 values(56, 56);
+### 2026-12-25 19:08:19.823
+insert into join_table_large_1 values(57, 57);
+### 2026-12-25 19:08:19.823
+insert into join_table_large_1 values(58, 58);
+### 2026-12-25 19:08:19.823
+insert into join_table_large_1 values(59, 59);
+### 2026-12-25 19:08:19.824
+insert into join_table_large_1 values(60, 60);
+### 2026-12-25 19:08:19.824
+insert into join_table_large_1 values(61, 61);
+### 2026-12-25 19:08:19.825
+insert into join_table_large_1 values(62, 62);
+### 2026-12-25 19:08:19.825
+insert into join_table_large_1 values(63, 63);
+### 2026-12-25 19:08:19.825
+insert into join_table_large_1 values(64, 64);
+### 2026-12-25 19:08:19.826
+insert into join_table_large_1 values(65, 65);
+### 2026-12-25 19:08:19.826
+insert into join_table_large_1 values(66, 66);
+### 2026-12-25 19:08:19.826
+insert into join_table_large_1 values(67, 67);
+### 2026-12-25 19:08:19.826
+insert into join_table_large_1 values(68, 68);
+### 2026-12-25 19:08:19.827
+insert into join_table_large_1 values(69, 69);
+### 2026-12-25 19:08:19.827
+insert into join_table_large_1 values(70, 70);
+### 2026-12-25 19:08:19.827
+insert into join_table_large_1 values(71, 71);
+### 2026-12-25 19:08:19.827
+insert into join_table_large_1 values(72, 72);
+### 2026-12-25 19:08:19.828
+insert into join_table_large_1 values(73, 73);
+### 2026-12-25 19:08:19.828
+insert into join_table_large_1 values(74, 74);
+### 2026-12-25 19:08:19.829
+insert into join_table_large_1 values(75, 75);
+### 2026-12-25 19:08:19.829
+insert into join_table_large_1 values(76, 76);
+### 2026-12-25 19:08:19.830
+insert into join_table_large_1 values(77, 77);
+### 2026-12-25 19:08:19.830
+insert into join_table_large_1 values(78, 78);
+### 2026-12-25 19:08:19.830
+insert into join_table_large_1 values(79, 79);
+### 2026-12-25 19:08:19.831
+insert into join_table_large_1 values(80, 80);
+### 2026-12-25 19:08:19.831
+insert into join_table_large_1 values(81, 81);
+### 2026-12-25 19:08:19.831
+insert into join_table_large_1 values(82, 82);
+### 2026-12-25 19:08:19.832
+insert into join_table_large_1 values(83, 83);
+### 2026-12-25 19:08:19.832
+insert into join_table_large_1 values(84, 84);
+### 2026-12-25 19:08:19.832
+insert into join_table_large_1 values(85, 85);
+### 2026-12-25 19:08:19.832
+insert into join_table_large_1 values(86, 86);
+### 2026-12-25 19:08:19.833
+insert into join_table_large_1 values(87, 87);
+### 2026-12-25 19:08:19.833
+insert into join_table_large_1 values(88, 88);
+### 2026-12-25 19:08:19.833
+insert into join_table_large_1 values(89, 89);
+### 2026-12-25 19:08:19.833
+insert into join_table_large_1 values(90, 90);
+### 2026-12-25 19:08:19.834
+insert into join_table_large_1 values(91, 91);
+### 2026-12-25 19:08:19.834
+insert into join_table_large_1 values(92, 92);
+### 2026-12-25 19:08:19.835
+insert into join_table_large_1 values(93, 93);
+### 2026-12-25 19:08:19.835
+insert into join_table_large_1 values(94, 94);
+### 2026-12-25 19:08:19.835
+insert into join_table_large_1 values(95, 95);
+### 2026-12-25 19:08:19.836
+insert into join_table_large_1 values(96, 96);
+### 2026-12-25 19:08:19.836
+insert into join_table_large_1 values(97, 97);
+### 2026-12-25 19:08:19.836
+insert into join_table_large_1 values(98, 98);
+### 2026-12-25 19:08:19.836
+insert into join_table_large_1 values(99, 99);
+### 2026-12-25 19:08:19.837
+insert into join_table_large_1 values(100, 100);
+### 2026-12-25 19:08:19.837
+insert into join_table_large_2 values(1, 1);
+### 2026-12-25 19:08:19.837
+insert into join_table_large_2 values(2, 2);
+### 2026-12-25 19:08:19.837
+insert into join_table_large_2 values(3, 3);
+### 2026-12-25 19:08:19.838
+insert into join_table_large_2 values(4, 4);
+### 2026-12-25 19:08:19.838
+insert into join_table_large_2 values(5, 5);
+### 2026-12-25 19:08:19.838
+insert into join_table_large_2 values(6, 6);
+### 2026-12-25 19:08:19.838
+insert into join_table_large_2 values(7, 7);
+### 2026-12-25 19:08:19.839
+insert into join_table_large_2 values(8, 8);
+### 2026-12-25 19:08:19.839
+insert into join_table_large_2 values(9, 9);
+### 2026-12-25 19:08:19.839
+insert into join_table_large_2 values(10, 10);
+### 2026-12-25 19:08:19.839
+insert into join_table_large_2 values(11, 11);
+### 2026-12-25 19:08:19.840
+insert into join_table_large_2 values(12, 12);
+### 2026-12-25 19:08:19.840
+insert into join_table_large_2 values(13, 13);
+### 2026-12-25 19:08:19.840
+insert into join_table_large_2 values(14, 14);
+### 2026-12-25 19:08:19.841
+insert into join_table_large_2 values(15, 15);
+### 2026-12-25 19:08:19.841
+insert into join_table_large_2 values(16, 16);
+### 2026-12-25 19:08:19.841
+insert into join_table_large_2 values(17, 17);
+### 2026-12-25 19:08:19.841
+insert into join_table_large_2 values(18, 18);
+### 2026-12-25 19:08:19.842
+insert into join_table_large_2 values(19, 19);
+### 2026-12-25 19:08:19.842
+insert into join_table_large_2 values(20, 20);
+### 2026-12-25 19:08:19.842
+insert into join_table_large_2 values(21, 21);
+### 2026-12-25 19:08:19.842
+insert into join_table_large_2 values(22, 22);
+### 2026-12-25 19:08:19.843
+insert into join_table_large_2 values(23, 23);
+### 2026-12-25 19:08:19.843
+insert into join_table_large_2 values(24, 24);
+### 2026-12-25 19:08:19.843
+insert into join_table_large_2 values(25, 25);
+### 2026-12-25 19:08:19.844
+insert into join_table_large_2 values(26, 26);
+### 2026-12-25 19:08:19.844
+insert into join_table_large_2 values(27, 27);
+### 2026-12-25 19:08:19.844
+insert into join_table_large_2 values(28, 28);
+### 2026-12-25 19:08:19.844
+insert into join_table_large_2 values(29, 29);
+### 2026-12-25 19:08:19.844
+insert into join_table_large_2 values(30, 30);
+### 2026-12-25 19:08:19.845
+insert into join_table_large_2 values(31, 31);
+### 2026-12-25 19:08:19.845
+insert into join_table_large_2 values(32, 32);
+### 2026-12-25 19:08:19.845
+insert into join_table_large_2 values(33, 33);
+### 2026-12-25 19:08:19.845
+insert into join_table_large_2 values(34, 34);
+### 2026-12-25 19:08:19.845
+insert into join_table_large_2 values(35, 35);
+### 2026-12-25 19:08:19.845
+insert into join_table_large_2 values(36, 36);
+### 2026-12-25 19:08:19.846
+insert into join_table_large_2 values(37, 37);
+### 2026-12-25 19:08:19.846
+insert into join_table_large_2 values(38, 38);
+### 2026-12-25 19:08:19.846
+insert into join_table_large_2 values(39, 39);
+### 2026-12-25 19:08:19.846
+insert into join_table_large_2 values(40, 40);
+### 2026-12-25 19:08:19.846
+insert into join_table_large_2 values(41, 41);
+### 2026-12-25 19:08:19.847
+insert into join_table_large_2 values(42, 42);
+### 2026-12-25 19:08:19.847
+insert into join_table_large_2 values(43, 43);
+### 2026-12-25 19:08:19.847
+insert into join_table_large_2 values(44, 44);
+### 2026-12-25 19:08:19.847
+insert into join_table_large_2 values(45, 45);
+### 2026-12-25 19:08:19.847
+insert into join_table_large_2 values(46, 46);
+### 2026-12-25 19:08:19.848
+insert into join_table_large_2 values(47, 47);
+### 2026-12-25 19:08:19.848
+insert into join_table_large_2 values(48, 48);
+### 2026-12-25 19:08:19.848
+insert into join_table_large_2 values(49, 49);
+### 2026-12-25 19:08:19.848
+insert into join_table_large_2 values(50, 50);
+### 2026-12-25 19:08:19.848
+insert into join_table_large_2 values(51, 51);
+### 2026-12-25 19:08:19.849
+insert into join_table_large_2 values(52, 52);
+### 2026-12-25 19:08:19.849
+insert into join_table_large_2 values(53, 53);
+### 2026-12-25 19:08:19.849
+insert into join_table_large_2 values(54, 54);
+### 2026-12-25 19:08:19.849
+insert into join_table_large_2 values(55, 55);
+### 2026-12-25 19:08:19.849
+insert into join_table_large_2 values(56, 56);
+### 2026-12-25 19:08:19.849
+insert into join_table_large_2 values(57, 57);
+### 2026-12-25 19:08:19.850
+insert into join_table_large_2 values(58, 58);
+### 2026-12-25 19:08:19.850
+insert into join_table_large_2 values(59, 59);
+### 2026-12-25 19:08:19.850
+insert into join_table_large_2 values(60, 60);
+### 2026-12-25 19:08:19.850
+insert into join_table_large_2 values(61, 61);
+### 2026-12-25 19:08:19.850
+insert into join_table_large_2 values(62, 62);
+### 2026-12-25 19:08:19.851
+insert into join_table_large_2 values(63, 63);
+### 2026-12-25 19:08:19.851
+insert into join_table_large_2 values(64, 64);
+### 2026-12-25 19:08:19.851
+insert into join_table_large_2 values(65, 65);
+### 2026-12-25 19:08:19.851
+insert into join_table_large_2 values(66, 66);
+### 2026-12-25 19:08:19.851
+insert into join_table_large_2 values(67, 67);
+### 2026-12-25 19:08:19.851
+insert into join_table_large_2 values(68, 68);
+### 2026-12-25 19:08:19.852
+insert into join_table_large_2 values(69, 69);
+### 2026-12-25 19:08:19.852
+insert into join_table_large_2 values(70, 70);
+### 2026-12-25 19:08:19.852
+insert into join_table_large_2 values(71, 71);
+### 2026-12-25 19:08:19.852
+insert into join_table_large_2 values(72, 72);
+### 2026-12-25 19:08:19.853
+insert into join_table_large_2 values(73, 73);
+### 2026-12-25 19:08:19.853
+insert into join_table_large_2 values(74, 74);
+### 2026-12-25 19:08:19.853
+insert into join_table_large_2 values(75, 75);
+### 2026-12-25 19:08:19.853
+insert into join_table_large_2 values(76, 76);
+### 2026-12-25 19:08:19.853
+insert into join_table_large_2 values(77, 77);
+### 2026-12-25 19:08:19.854
+insert into join_table_large_2 values(78, 78);
+### 2026-12-25 19:08:19.854
+insert into join_table_large_2 values(79, 79);
+### 2026-12-25 19:08:19.854
+insert into join_table_large_2 values(80, 80);
+### 2026-12-25 19:08:19.854
+insert into join_table_large_2 values(81, 81);
+### 2026-12-25 19:08:19.854
+insert into join_table_large_2 values(82, 82);
+### 2026-12-25 19:08:19.854
+insert into join_table_large_2 values(83, 83);
+### 2026-12-25 19:08:19.855
+insert into join_table_large_2 values(84, 84);
+### 2026-12-25 19:08:19.855
+insert into join_table_large_2 values(85, 85);
+### 2026-12-25 19:08:19.855
+insert into join_table_large_2 values(86, 86);
+### 2026-12-25 19:08:19.855
+insert into join_table_large_2 values(87, 87);
+### 2026-12-25 19:08:19.855
+insert into join_table_large_2 values(88, 88);
+### 2026-12-25 19:08:19.855
+insert into join_table_large_2 values(89, 89);
+### 2026-12-25 19:08:19.856
+insert into join_table_large_2 values(90, 90);
+### 2026-12-25 19:08:19.856
+insert into join_table_large_2 values(91, 91);
+### 2026-12-25 19:08:19.856
+insert into join_table_large_2 values(92, 92);
+### 2026-12-25 19:08:19.856
+insert into join_table_large_2 values(93, 93);
+### 2026-12-25 19:08:19.856
+insert into join_table_large_2 values(94, 94);
+### 2026-12-25 19:08:19.857
+insert into join_table_large_2 values(95, 95);
+### 2026-12-25 19:08:19.857
+insert into join_table_large_2 values(96, 96);
+### 2026-12-25 19:08:19.857
+insert into join_table_large_2 values(97, 97);
+### 2026-12-25 19:08:19.857
+insert into join_table_large_2 values(98, 98);
+### 2026-12-25 19:08:19.857
+insert into join_table_large_2 values(99, 99);
+### 2026-12-25 19:08:19.857
+insert into join_table_large_2 values(100, 100);
+### 2026-12-25 19:08:19.858
+insert into join_table_large_3 values(1, 1);
+### 2026-12-25 19:08:19.858
+insert into join_table_large_3 values(2, 2);
+### 2026-12-25 19:08:19.858
+insert into join_table_large_3 values(3, 3);
+### 2026-12-25 19:08:19.858
+insert into join_table_large_3 values(4, 4);
+### 2026-12-25 19:08:19.859
+insert into join_table_large_3 values(5, 5);
+### 2026-12-25 19:08:19.859
+insert into join_table_large_3 values(6, 6);
+### 2026-12-25 19:08:19.859
+insert into join_table_large_3 values(7, 7);
+### 2026-12-25 19:08:19.859
+insert into join_table_large_3 values(8, 8);
+### 2026-12-25 19:08:19.859
+insert into join_table_large_3 values(9, 9);
+### 2026-12-25 19:08:19.860
+insert into join_table_large_3 values(10, 10);
+### 2026-12-25 19:08:19.860
+insert into join_table_large_3 values(11, 11);
+### 2026-12-25 19:08:19.860
+insert into join_table_large_3 values(12, 12);
+### 2026-12-25 19:08:19.860
+insert into join_table_large_3 values(13, 13);
+### 2026-12-25 19:08:19.860
+insert into join_table_large_3 values(14, 14);
+### 2026-12-25 19:08:19.861
+insert into join_table_large_3 values(15, 15);
+### 2026-12-25 19:08:19.861
+insert into join_table_large_3 values(16, 16);
+### 2026-12-25 19:08:19.861
+insert into join_table_large_3 values(17, 17);
+### 2026-12-25 19:08:19.861
+insert into join_table_large_3 values(18, 18);
+### 2026-12-25 19:08:19.861
+insert into join_table_large_3 values(19, 19);
+### 2026-12-25 19:08:19.862
+insert into join_table_large_3 values(20, 20);
+### 2026-12-25 19:08:19.862
+insert into join_table_large_3 values(21, 21);
+### 2026-12-25 19:08:19.862
+insert into join_table_large_3 values(22, 22);
+### 2026-12-25 19:08:19.862
+insert into join_table_large_3 values(23, 23);
+### 2026-12-25 19:08:19.862
+insert into join_table_large_3 values(24, 24);
+### 2026-12-25 19:08:19.863
+insert into join_table_large_3 values(25, 25);
+### 2026-12-25 19:08:19.863
+insert into join_table_large_3 values(26, 26);
+### 2026-12-25 19:08:19.863
+insert into join_table_large_3 values(27, 27);
+### 2026-12-25 19:08:19.863
+insert into join_table_large_3 values(28, 28);
+### 2026-12-25 19:08:19.863
+insert into join_table_large_3 values(29, 29);
+### 2026-12-25 19:08:19.864
+insert into join_table_large_3 values(30, 30);
+### 2026-12-25 19:08:19.864
+insert into join_table_large_3 values(31, 31);
+### 2026-12-25 19:08:19.864
+insert into join_table_large_3 values(32, 32);
+### 2026-12-25 19:08:19.864
+insert into join_table_large_3 values(33, 33);
+### 2026-12-25 19:08:19.864
+insert into join_table_large_3 values(34, 34);
+### 2026-12-25 19:08:19.865
+insert into join_table_large_3 values(35, 35);
+### 2026-12-25 19:08:19.865
+insert into join_table_large_3 values(36, 36);
+### 2026-12-25 19:08:19.865
+insert into join_table_large_3 values(37, 37);
+### 2026-12-25 19:08:19.865
+insert into join_table_large_3 values(38, 38);
+### 2026-12-25 19:08:19.865
+insert into join_table_large_3 values(39, 39);
+### 2026-12-25 19:08:19.866
+insert into join_table_large_3 values(40, 40);
+### 2026-12-25 19:08:19.866
+insert into join_table_large_3 values(41, 41);
+### 2026-12-25 19:08:19.866
+insert into join_table_large_3 values(42, 42);
+### 2026-12-25 19:08:19.866
+insert into join_table_large_3 values(43, 43);
+### 2026-12-25 19:08:19.867
+insert into join_table_large_3 values(44, 44);
+### 2026-12-25 19:08:19.867
+insert into join_table_large_3 values(45, 45);
+### 2026-12-25 19:08:19.867
+insert into join_table_large_3 values(46, 46);
+### 2026-12-25 19:08:19.867
+insert into join_table_large_3 values(47, 47);
+### 2026-12-25 19:08:19.867
+insert into join_table_large_3 values(48, 48);
+### 2026-12-25 19:08:19.868
+insert into join_table_large_3 values(49, 49);
+### 2026-12-25 19:08:19.868
+insert into join_table_large_3 values(50, 50);
+### 2026-12-25 19:08:19.868
+insert into join_table_large_3 values(51, 51);
+### 2026-12-25 19:08:19.868
+insert into join_table_large_3 values(52, 52);
+### 2026-12-25 19:08:19.868
+insert into join_table_large_3 values(53, 53);
+### 2026-12-25 19:08:19.869
+insert into join_table_large_3 values(54, 54);
+### 2026-12-25 19:08:19.869
+insert into join_table_large_3 values(55, 55);
+### 2026-12-25 19:08:19.869
+insert into join_table_large_3 values(56, 56);
+### 2026-12-25 19:08:19.869
+insert into join_table_large_3 values(57, 57);
+### 2026-12-25 19:08:19.870
+insert into join_table_large_3 values(58, 58);
+### 2026-12-25 19:08:19.870
+insert into join_table_large_3 values(59, 59);
+### 2026-12-25 19:08:19.870
+insert into join_table_large_3 values(60, 60);
+### 2026-12-25 19:08:19.870
+insert into join_table_large_3 values(61, 61);
+### 2026-12-25 19:08:19.870
+insert into join_table_large_3 values(62, 62);
+### 2026-12-25 19:08:19.871
+insert into join_table_large_3 values(63, 63);
+### 2026-12-25 19:08:19.871
+insert into join_table_large_3 values(64, 64);
+### 2026-12-25 19:08:19.871
+insert into join_table_large_3 values(65, 65);
+### 2026-12-25 19:08:19.871
+insert into join_table_large_3 values(66, 66);
+### 2026-12-25 19:08:19.872
+insert into join_table_large_3 values(67, 67);
+### 2026-12-25 19:08:19.872
+insert into join_table_large_3 values(68, 68);
+### 2026-12-25 19:08:19.872
+insert into join_table_large_3 values(69, 69);
+### 2026-12-25 19:08:19.872
+insert into join_table_large_3 values(70, 70);
+### 2026-12-25 19:08:19.872
+insert into join_table_large_3 values(71, 71);
+### 2026-12-25 19:08:19.873
+insert into join_table_large_3 values(72, 72);
+### 2026-12-25 19:08:19.873
+insert into join_table_large_3 values(73, 73);
+### 2026-12-25 19:08:19.873
+insert into join_table_large_3 values(74, 74);
+### 2026-12-25 19:08:19.873
+insert into join_table_large_3 values(75, 75);
+### 2026-12-25 19:08:19.873
+insert into join_table_large_3 values(76, 76);
+### 2026-12-25 19:08:19.873
+insert into join_table_large_3 values(77, 77);
+### 2026-12-25 19:08:19.874
+insert into join_table_large_3 values(78, 78);
+### 2026-12-25 19:08:19.874
+insert into join_table_large_3 values(79, 79);
+### 2026-12-25 19:08:19.874
+insert into join_table_large_3 values(80, 80);
+### 2026-12-25 19:08:19.874
+insert into join_table_large_3 values(81, 81);
+### 2026-12-25 19:08:19.874
+insert into join_table_large_3 values(82, 82);
+### 2026-12-25 19:08:19.875
+insert into join_table_large_3 values(83, 83);
+### 2026-12-25 19:08:19.875
+insert into join_table_large_3 values(84, 84);
+### 2026-12-25 19:08:19.875
+insert into join_table_large_3 values(85, 85);
+### 2026-12-25 19:08:19.875
+insert into join_table_large_3 values(86, 86);
+### 2026-12-25 19:08:19.875
+insert into join_table_large_3 values(87, 87);
+### 2026-12-25 19:08:19.876
+insert into join_table_large_3 values(88, 88);
+### 2026-12-25 19:08:19.876
+insert into join_table_large_3 values(89, 89);
+### 2026-12-25 19:08:19.876
+insert into join_table_large_3 values(90, 90);
+### 2026-12-25 19:08:19.876
+insert into join_table_large_3 values(91, 91);
+### 2026-12-25 19:08:19.877
+insert into join_table_large_3 values(92, 92);
+### 2026-12-25 19:08:19.877
+insert into join_table_large_3 values(93, 93);
+### 2026-12-25 19:08:19.877
+insert into join_table_large_3 values(94, 94);
+### 2026-12-25 19:08:19.877
+insert into join_table_large_3 values(95, 95);
+### 2026-12-25 19:08:19.877
+insert into join_table_large_3 values(96, 96);
+### 2026-12-25 19:08:19.877
+insert into join_table_large_3 values(97, 97);
+### 2026-12-25 19:08:19.878
+insert into join_table_large_3 values(98, 98);
+### 2026-12-25 19:08:19.878
+insert into join_table_large_3 values(99, 99);
+### 2026-12-25 19:08:19.878
+insert into join_table_large_3 values(100, 100);
+### 2026-12-25 19:08:19.878
+insert into join_table_large_4 values(1, 1);
+### 2026-12-25 19:08:19.879
+insert into join_table_large_4 values(2, 2);
+### 2026-12-25 19:08:19.879
+insert into join_table_large_4 values(3, 3);
+### 2026-12-25 19:08:19.879
+insert into join_table_large_4 values(4, 4);
+### 2026-12-25 19:08:19.879
+insert into join_table_large_4 values(5, 5);
+### 2026-12-25 19:08:19.879
+insert into join_table_large_4 values(6, 6);
+### 2026-12-25 19:08:19.879
+insert into join_table_large_4 values(7, 7);
+### 2026-12-25 19:08:19.880
+insert into join_table_large_4 values(8, 8);
+### 2026-12-25 19:08:19.880
+insert into join_table_large_4 values(9, 9);
+### 2026-12-25 19:08:19.880
+insert into join_table_large_4 values(10, 10);
+### 2026-12-25 19:08:19.880
+insert into join_table_large_4 values(11, 11);
+### 2026-12-25 19:08:19.880
+insert into join_table_large_4 values(12, 12);
+### 2026-12-25 19:08:19.880
+insert into join_table_large_4 values(13, 13);
+### 2026-12-25 19:08:19.881
+insert into join_table_large_4 values(14, 14);
+### 2026-12-25 19:08:19.881
+insert into join_table_large_4 values(15, 15);
+### 2026-12-25 19:08:19.881
+insert into join_table_large_4 values(16, 16);
+### 2026-12-25 19:08:19.881
+insert into join_table_large_4 values(17, 17);
+### 2026-12-25 19:08:19.881
+insert into join_table_large_4 values(18, 18);
+### 2026-12-25 19:08:19.882
+insert into join_table_large_4 values(19, 19);
+### 2026-12-25 19:08:19.882
+insert into join_table_large_4 values(20, 20);
+### 2026-12-25 19:08:19.882
+insert into join_table_large_4 values(21, 21);
+### 2026-12-25 19:08:19.882
+insert into join_table_large_4 values(22, 22);
+### 2026-12-25 19:08:19.883
+insert into join_table_large_4 values(23, 23);
+### 2026-12-25 19:08:19.883
+insert into join_table_large_4 values(24, 24);
+### 2026-12-25 19:08:19.883
+insert into join_table_large_4 values(25, 25);
+### 2026-12-25 19:08:19.883
+insert into join_table_large_4 values(26, 26);
+### 2026-12-25 19:08:19.883
+insert into join_table_large_4 values(27, 27);
+### 2026-12-25 19:08:19.884
+insert into join_table_large_4 values(28, 28);
+### 2026-12-25 19:08:19.884
+insert into join_table_large_4 values(29, 29);
+### 2026-12-25 19:08:19.884
+insert into join_table_large_4 values(30, 30);
+### 2026-12-25 19:08:19.884
+insert into join_table_large_4 values(31, 31);
+### 2026-12-25 19:08:19.884
+insert into join_table_large_4 values(32, 32);
+### 2026-12-25 19:08:19.885
+insert into join_table_large_4 values(33, 33);
+### 2026-12-25 19:08:19.885
+insert into join_table_large_4 values(34, 34);
+### 2026-12-25 19:08:19.885
+insert into join_table_large_4 values(35, 35);
+### 2026-12-25 19:08:19.885
+insert into join_table_large_4 values(36, 36);
+### 2026-12-25 19:08:19.885
+insert into join_table_large_4 values(37, 37);
+### 2026-12-25 19:08:19.885
+insert into join_table_large_4 values(38, 38);
+### 2026-12-25 19:08:19.886
+insert into join_table_large_4 values(39, 39);
+### 2026-12-25 19:08:19.886
+insert into join_table_large_4 values(40, 40);
+### 2026-12-25 19:08:19.886
+insert into join_table_large_4 values(41, 41);
+### 2026-12-25 19:08:19.886
+insert into join_table_large_4 values(42, 42);
+### 2026-12-25 19:08:19.886
+insert into join_table_large_4 values(43, 43);
+### 2026-12-25 19:08:19.886
+insert into join_table_large_4 values(44, 44);
+### 2026-12-25 19:08:19.887
+insert into join_table_large_4 values(45, 45);
+### 2026-12-25 19:08:19.887
+insert into join_table_large_4 values(46, 46);
+### 2026-12-25 19:08:19.887
+insert into join_table_large_4 values(47, 47);
+### 2026-12-25 19:08:19.887
+insert into join_table_large_4 values(48, 48);
+### 2026-12-25 19:08:19.887
+insert into join_table_large_4 values(49, 49);
+### 2026-12-25 19:08:19.887
+insert into join_table_large_4 values(50, 50);
+### 2026-12-25 19:08:19.888
+insert into join_table_large_4 values(51, 51);
+### 2026-12-25 19:08:19.888
+insert into join_table_large_4 values(52, 52);
+### 2026-12-25 19:08:19.888
+insert into join_table_large_4 values(53, 53);
+### 2026-12-25 19:08:19.888
+insert into join_table_large_4 values(54, 54);
+### 2026-12-25 19:08:19.889
+insert into join_table_large_4 values(55, 55);
+### 2026-12-25 19:08:19.889
+insert into join_table_large_4 values(56, 56);
+### 2026-12-25 19:08:19.889
+insert into join_table_large_4 values(57, 57);
+### 2026-12-25 19:08:19.889
+insert into join_table_large_4 values(58, 58);
+### 2026-12-25 19:08:19.890
+insert into join_table_large_4 values(59, 59);
+### 2026-12-25 19:08:19.890
+insert into join_table_large_4 values(60, 60);
+### 2026-12-25 19:08:19.890
+insert into join_table_large_4 values(61, 61);
+### 2026-12-25 19:08:19.890
+insert into join_table_large_4 values(62, 62);
+### 2026-12-25 19:08:19.890
+insert into join_table_large_4 values(63, 63);
+### 2026-12-25 19:08:19.891
+insert into join_table_large_4 values(64, 64);
+### 2026-12-25 19:08:19.891
+insert into join_table_large_4 values(65, 65);
+### 2026-12-25 19:08:19.891
+insert into join_table_large_4 values(66, 66);
+### 2026-12-25 19:08:19.891
+insert into join_table_large_4 values(67, 67);
+### 2026-12-25 19:08:19.891
+insert into join_table_large_4 values(68, 68);
+### 2026-12-25 19:08:19.891
+insert into join_table_large_4 values(69, 69);
+### 2026-12-25 19:08:19.892
+insert into join_table_large_4 values(70, 70);
+### 2026-12-25 19:08:19.892
+insert into join_table_large_4 values(71, 71);
+### 2026-12-25 19:08:19.892
+insert into join_table_large_4 values(72, 72);
+### 2026-12-25 19:08:19.892
+insert into join_table_large_4 values(73, 73);
+### 2026-12-25 19:08:19.892
+insert into join_table_large_4 values(74, 74);
+### 2026-12-25 19:08:19.893
+insert into join_table_large_4 values(75, 75);
+### 2026-12-25 19:08:19.893
+insert into join_table_large_4 values(76, 76);
+### 2026-12-25 19:08:19.893
+insert into join_table_large_4 values(77, 77);
+### 2026-12-25 19:08:19.893
+insert into join_table_large_4 values(78, 78);
+### 2026-12-25 19:08:19.893
+insert into join_table_large_4 values(79, 79);
+### 2026-12-25 19:08:19.894
+insert into join_table_large_4 values(80, 80);
+### 2026-12-25 19:08:19.894
+insert into join_table_large_4 values(81, 81);
+### 2026-12-25 19:08:19.894
+insert into join_table_large_4 values(82, 82);
+### 2026-12-25 19:08:19.894
+insert into join_table_large_4 values(83, 83);
+### 2026-12-25 19:08:19.894
+insert into join_table_large_4 values(84, 84);
+### 2026-12-25 19:08:19.895
+insert into join_table_large_4 values(85, 85);
+### 2026-12-25 19:08:19.895
+insert into join_table_large_4 values(86, 86);
+### 2026-12-25 19:08:19.895
+insert into join_table_large_4 values(87, 87);
+### 2026-12-25 19:08:19.895
+insert into join_table_large_4 values(88, 88);
+### 2026-12-25 19:08:19.896
+insert into join_table_large_4 values(89, 89);
+### 2026-12-25 19:08:19.896
+insert into join_table_large_4 values(90, 90);
+### 2026-12-25 19:08:19.896
+insert into join_table_large_4 values(91, 91);
+### 2026-12-25 19:08:19.896
+insert into join_table_large_4 values(92, 92);
+### 2026-12-25 19:08:19.896
+insert into join_table_large_4 values(93, 93);
+### 2026-12-25 19:08:19.896
+insert into join_table_large_4 values(94, 94);
+### 2026-12-25 19:08:19.897
+insert into join_table_large_4 values(95, 95);
+### 2026-12-25 19:08:19.897
+insert into join_table_large_4 values(96, 96);
+### 2026-12-25 19:08:19.897
+insert into join_table_large_4 values(97, 97);
+### 2026-12-25 19:08:19.897
+insert into join_table_large_4 values(98, 98);
+### 2026-12-25 19:08:19.897
+insert into join_table_large_4 values(99, 99);
+### 2026-12-25 19:08:19.898
+insert into join_table_large_4 values(100, 100);
+### 2026-12-25 19:08:19.898
+insert into join_table_large_5 values(1, 1);
+### 2026-12-25 19:08:19.898
+insert into join_table_large_5 values(2, 2);
+### 2026-12-25 19:08:19.898
+insert into join_table_large_5 values(3, 3);
+### 2026-12-25 19:08:19.898
+insert into join_table_large_5 values(4, 4);
+### 2026-12-25 19:08:19.899
+insert into join_table_large_5 values(5, 5);
+### 2026-12-25 19:08:19.899
+insert into join_table_large_5 values(6, 6);
+### 2026-12-25 19:08:19.899
+insert into join_table_large_5 values(7, 7);
+### 2026-12-25 19:08:19.899
+insert into join_table_large_5 values(8, 8);
+### 2026-12-25 19:08:19.899
+insert into join_table_large_5 values(9, 9);
+### 2026-12-25 19:08:19.899
+insert into join_table_large_5 values(10, 10);
+### 2026-12-25 19:08:19.900
+insert into join_table_large_5 values(11, 11);
+### 2026-12-25 19:08:19.900
+insert into join_table_large_5 values(12, 12);
+### 2026-12-25 19:08:19.900
+insert into join_table_large_5 values(13, 13);
+### 2026-12-25 19:08:19.900
+insert into join_table_large_5 values(14, 14);
+### 2026-12-25 19:08:19.901
+insert into join_table_large_5 values(15, 15);
+### 2026-12-25 19:08:19.901
+insert into join_table_large_5 values(16, 16);
+### 2026-12-25 19:08:19.901
+insert into join_table_large_5 values(17, 17);
+### 2026-12-25 19:08:19.901
+insert into join_table_large_5 values(18, 18);
+### 2026-12-25 19:08:19.902
+insert into join_table_large_5 values(19, 19);
+### 2026-12-25 19:08:19.902
+insert into join_table_large_5 values(20, 20);
+### 2026-12-25 19:08:19.902
+insert into join_table_large_5 values(21, 21);
+### 2026-12-25 19:08:19.902
+insert into join_table_large_5 values(22, 22);
+### 2026-12-25 19:08:19.903
+insert into join_table_large_5 values(23, 23);
+### 2026-12-25 19:08:19.903
+insert into join_table_large_5 values(24, 24);
+### 2026-12-25 19:08:19.903
+insert into join_table_large_5 values(25, 25);
+### 2026-12-25 19:08:19.903
+insert into join_table_large_5 values(26, 26);
+### 2026-12-25 19:08:19.903
+insert into join_table_large_5 values(27, 27);
+### 2026-12-25 19:08:19.903
+insert into join_table_large_5 values(28, 28);
+### 2026-12-25 19:08:19.904
+insert into join_table_large_5 values(29, 29);
+### 2026-12-25 19:08:19.904
+insert into join_table_large_5 values(30, 30);
+### 2026-12-25 19:08:19.904
+insert into join_table_large_5 values(31, 31);
+### 2026-12-25 19:08:19.904
+insert into join_table_large_5 values(32, 32);
+### 2026-12-25 19:08:19.904
+insert into join_table_large_5 values(33, 33);
+### 2026-12-25 19:08:19.905
+insert into join_table_large_5 values(34, 34);
+### 2026-12-25 19:08:19.905
+insert into join_table_large_5 values(35, 35);
+### 2026-12-25 19:08:19.905
+insert into join_table_large_5 values(36, 36);
+### 2026-12-25 19:08:19.905
+insert into join_table_large_5 values(37, 37);
+### 2026-12-25 19:08:19.905
+insert into join_table_large_5 values(38, 38);
+### 2026-12-25 19:08:19.905
+insert into join_table_large_5 values(39, 39);
+### 2026-12-25 19:08:19.906
+insert into join_table_large_5 values(40, 40);
+### 2026-12-25 19:08:19.906
+insert into join_table_large_5 values(41, 41);
+### 2026-12-25 19:08:19.906
+insert into join_table_large_5 values(42, 42);
+### 2026-12-25 19:08:19.906
+insert into join_table_large_5 values(43, 43);
+### 2026-12-25 19:08:19.907
+insert into join_table_large_5 values(44, 44);
+### 2026-12-25 19:08:19.907
+insert into join_table_large_5 values(45, 45);
+### 2026-12-25 19:08:19.907
+insert into join_table_large_5 values(46, 46);
+### 2026-12-25 19:08:19.907
+insert into join_table_large_5 values(47, 47);
+### 2026-12-25 19:08:19.908
+insert into join_table_large_5 values(48, 48);
+### 2026-12-25 19:08:19.908
+insert into join_table_large_5 values(49, 49);
+### 2026-12-25 19:08:19.908
+insert into join_table_large_5 values(50, 50);
+### 2026-12-25 19:08:19.908
+insert into join_table_large_5 values(51, 51);
+### 2026-12-25 19:08:19.908
+insert into join_table_large_5 values(52, 52);
+### 2026-12-25 19:08:19.909
+insert into join_table_large_5 values(53, 53);
+### 2026-12-25 19:08:19.909
+insert into join_table_large_5 values(54, 54);
+### 2026-12-25 19:08:19.909
+insert into join_table_large_5 values(55, 55);
+### 2026-12-25 19:08:19.909
+insert into join_table_large_5 values(56, 56);
+### 2026-12-25 19:08:19.909
+insert into join_table_large_5 values(57, 57);
+### 2026-12-25 19:08:19.910
+insert into join_table_large_5 values(58, 58);
+### 2026-12-25 19:08:19.910
+insert into join_table_large_5 values(59, 59);
+### 2026-12-25 19:08:19.910
+insert into join_table_large_5 values(60, 60);
+### 2026-12-25 19:08:19.910
+insert into join_table_large_5 values(61, 61);
+### 2026-12-25 19:08:19.910
+insert into join_table_large_5 values(62, 62);
+### 2026-12-25 19:08:19.911
+insert into join_table_large_5 values(63, 63);
+### 2026-12-25 19:08:19.911
+insert into join_table_large_5 values(64, 64);
+### 2026-12-25 19:08:19.911
+insert into join_table_large_5 values(65, 65);
+### 2026-12-25 19:08:19.911
+insert into join_table_large_5 values(66, 66);
+### 2026-12-25 19:08:19.911
+insert into join_table_large_5 values(67, 67);
+### 2026-12-25 19:08:19.911
+insert into join_table_large_5 values(68, 68);
+### 2026-12-25 19:08:19.912
+insert into join_table_large_5 values(69, 69);
+### 2026-12-25 19:08:19.912
+insert into join_table_large_5 values(70, 70);
+### 2026-12-25 19:08:19.912
+insert into join_table_large_5 values(71, 71);
+### 2026-12-25 19:08:19.912
+insert into join_table_large_5 values(72, 72);
+### 2026-12-25 19:08:19.913
+insert into join_table_large_5 values(73, 73);
+### 2026-12-25 19:08:19.913
+insert into join_table_large_5 values(74, 74);
+### 2026-12-25 19:08:19.913
+insert into join_table_large_5 values(75, 75);
+### 2026-12-25 19:08:19.913
+insert into join_table_large_5 values(76, 76);
+### 2026-12-25 19:08:19.914
+insert into join_table_large_5 values(77, 77);
+### 2026-12-25 19:08:19.914
+insert into join_table_large_5 values(78, 78);
+### 2026-12-25 19:08:19.914
+insert into join_table_large_5 values(79, 79);
+### 2026-12-25 19:08:19.914
+insert into join_table_large_5 values(80, 80);
+### 2026-12-25 19:08:19.915
+insert into join_table_large_5 values(81, 81);
+### 2026-12-25 19:08:19.915
+insert into join_table_large_5 values(82, 82);
+### 2026-12-25 19:08:19.915
+insert into join_table_large_5 values(83, 83);
+### 2026-12-25 19:08:19.915
+insert into join_table_large_5 values(84, 84);
+### 2026-12-25 19:08:19.915
+insert into join_table_large_5 values(85, 85);
+### 2026-12-25 19:08:19.916
+insert into join_table_large_5 values(86, 86);
+### 2026-12-25 19:08:19.916
+insert into join_table_large_5 values(87, 87);
+### 2026-12-25 19:08:19.916
+insert into join_table_large_5 values(88, 88);
+### 2026-12-25 19:08:19.916
+insert into join_table_large_5 values(89, 89);
+### 2026-12-25 19:08:19.916
+insert into join_table_large_5 values(90, 90);
+### 2026-12-25 19:08:19.916
+insert into join_table_large_5 values(91, 91);
+### 2026-12-25 19:08:19.917
+insert into join_table_large_5 values(92, 92);
+### 2026-12-25 19:08:19.917
+insert into join_table_large_5 values(93, 93);
+### 2026-12-25 19:08:19.917
+insert into join_table_large_5 values(94, 94);
+### 2026-12-25 19:08:19.917
+insert into join_table_large_5 values(95, 95);
+### 2026-12-25 19:08:19.917
+insert into join_table_large_5 values(96, 96);
+### 2026-12-25 19:08:19.917
+insert into join_table_large_5 values(97, 97);
+### 2026-12-25 19:08:19.917
+insert into join_table_large_5 values(98, 98);
+### 2026-12-25 19:08:19.918
+insert into join_table_large_5 values(99, 99);
+### 2026-12-25 19:08:19.918
+insert into join_table_large_5 values(100, 100);
+### 2026-12-25 19:08:19.918
+insert into join_table_large_6 values(1, 1);
+### 2026-12-25 19:08:19.919
+insert into join_table_large_6 values(2, 2);
+### 2026-12-25 19:08:19.919
+insert into join_table_large_6 values(3, 3);
+### 2026-12-25 19:08:19.919
+insert into join_table_large_6 values(4, 4);
+### 2026-12-25 19:08:19.919
+insert into join_table_large_6 values(5, 5);
+### 2026-12-25 19:08:19.920
+insert into join_table_large_6 values(6, 6);
+### 2026-12-25 19:08:19.920
+insert into join_table_large_6 values(7, 7);
+### 2026-12-25 19:08:19.920
+insert into join_table_large_6 values(8, 8);
+### 2026-12-25 19:08:19.920
+insert into join_table_large_6 values(9, 9);
+### 2026-12-25 19:08:19.920
+insert into join_table_large_6 values(10, 10);
+### 2026-12-25 19:08:19.921
+insert into join_table_large_6 values(11, 11);
+### 2026-12-25 19:08:19.921
+insert into join_table_large_6 values(12, 12);
+### 2026-12-25 19:08:19.921
+insert into join_table_large_6 values(13, 13);
+### 2026-12-25 19:08:19.921
+insert into join_table_large_6 values(14, 14);
+### 2026-12-25 19:08:19.921
+insert into join_table_large_6 values(15, 15);
+### 2026-12-25 19:08:19.921
+insert into join_table_large_6 values(16, 16);
+### 2026-12-25 19:08:19.922
+insert into join_table_large_6 values(17, 17);
+### 2026-12-25 19:08:19.922
+insert into join_table_large_6 values(18, 18);
+### 2026-12-25 19:08:19.922
+insert into join_table_large_6 values(19, 19);
+### 2026-12-25 19:08:19.922
+insert into join_table_large_6 values(20, 20);
+### 2026-12-25 19:08:19.922
+insert into join_table_large_6 values(21, 21);
+### 2026-12-25 19:08:19.922
+insert into join_table_large_6 values(22, 22);
+### 2026-12-25 19:08:19.923
+insert into join_table_large_6 values(23, 23);
+### 2026-12-25 19:08:19.923
+insert into join_table_large_6 values(24, 24);
+### 2026-12-25 19:08:19.923
+insert into join_table_large_6 values(25, 25);
+### 2026-12-25 19:08:19.923
+insert into join_table_large_6 values(26, 26);
+### 2026-12-25 19:08:19.923
+insert into join_table_large_6 values(27, 27);
+### 2026-12-25 19:08:19.924
+insert into join_table_large_6 values(28, 28);
+### 2026-12-25 19:08:19.924
+insert into join_table_large_6 values(29, 29);
+### 2026-12-25 19:08:19.924
+insert into join_table_large_6 values(30, 30);
+### 2026-12-25 19:08:19.924
+insert into join_table_large_6 values(31, 31);
+### 2026-12-25 19:08:19.924
+insert into join_table_large_6 values(32, 32);
+### 2026-12-25 19:08:19.925
+insert into join_table_large_6 values(33, 33);
+### 2026-12-25 19:08:19.925
+insert into join_table_large_6 values(34, 34);
+### 2026-12-25 19:08:19.925
+insert into join_table_large_6 values(35, 35);
+### 2026-12-25 19:08:19.925
+insert into join_table_large_6 values(36, 36);
+### 2026-12-25 19:08:19.926
+insert into join_table_large_6 values(37, 37);
+### 2026-12-25 19:08:19.926
+insert into join_table_large_6 values(38, 38);
+### 2026-12-25 19:08:19.926
+insert into join_table_large_6 values(39, 39);
+### 2026-12-25 19:08:19.926
+insert into join_table_large_6 values(40, 40);
+### 2026-12-25 19:08:19.927
+insert into join_table_large_6 values(41, 41);
+### 2026-12-25 19:08:19.927
+insert into join_table_large_6 values(42, 42);
+### 2026-12-25 19:08:19.927
+insert into join_table_large_6 values(43, 43);
+### 2026-12-25 19:08:19.927
+insert into join_table_large_6 values(44, 44);
+### 2026-12-25 19:08:19.927
+insert into join_table_large_6 values(45, 45);
+### 2026-12-25 19:08:19.928
+insert into join_table_large_6 values(46, 46);
+### 2026-12-25 19:08:19.928
+insert into join_table_large_6 values(47, 47);
+### 2026-12-25 19:08:19.928
+insert into join_table_large_6 values(48, 48);
+### 2026-12-25 19:08:19.928
+insert into join_table_large_6 values(49, 49);
+### 2026-12-25 19:08:19.928
+insert into join_table_large_6 values(50, 50);
+### 2026-12-25 19:08:19.928
+insert into join_table_large_6 values(51, 51);
+### 2026-12-25 19:08:19.929
+insert into join_table_large_6 values(52, 52);
+### 2026-12-25 19:08:19.929
+insert into join_table_large_6 values(53, 53);
+### 2026-12-25 19:08:19.929
+insert into join_table_large_6 values(54, 54);
+### 2026-12-25 19:08:19.929
+insert into join_table_large_6 values(55, 55);
+### 2026-12-25 19:08:19.929
+insert into join_table_large_6 values(56, 56);
+### 2026-12-25 19:08:19.930
+insert into join_table_large_6 values(57, 57);
+### 2026-12-25 19:08:19.930
+insert into join_table_large_6 values(58, 58);
+### 2026-12-25 19:08:19.930
+insert into join_table_large_6 values(59, 59);
+### 2026-12-25 19:08:19.930
+insert into join_table_large_6 values(60, 60);
+### 2026-12-25 19:08:19.931
+insert into join_table_large_6 values(61, 61);
+### 2026-12-25 19:08:19.931
+insert into join_table_large_6 values(62, 62);
+### 2026-12-25 19:08:19.931
+insert into join_table_large_6 values(63, 63);
+### 2026-12-25 19:08:19.931
+insert into join_table_large_6 values(64, 64);
+### 2026-12-25 19:08:19.932
+insert into join_table_large_6 values(65, 65);
+### 2026-12-25 19:08:19.932
+insert into join_table_large_6 values(66, 66);
+### 2026-12-25 19:08:19.932
+insert into join_table_large_6 values(67, 67);
+### 2026-12-25 19:08:19.932
+insert into join_table_large_6 values(68, 68);
+### 2026-12-25 19:08:19.933
+insert into join_table_large_6 values(69, 69);
+### 2026-12-25 19:08:19.933
+insert into join_table_large_6 values(70, 70);
+### 2026-12-25 19:08:19.933
+insert into join_table_large_6 values(71, 71);
+### 2026-12-25 19:08:19.933
+insert into join_table_large_6 values(72, 72);
+### 2026-12-25 19:08:19.933
+insert into join_table_large_6 values(73, 73);
+### 2026-12-25 19:08:19.934
+insert into join_table_large_6 values(74, 74);
+### 2026-12-25 19:08:19.934
+insert into join_table_large_6 values(75, 75);
+### 2026-12-25 19:08:19.934
+insert into join_table_large_6 values(76, 76);
+### 2026-12-25 19:08:19.934
+insert into join_table_large_6 values(77, 77);
+### 2026-12-25 19:08:19.934
+insert into join_table_large_6 values(78, 78);
+### 2026-12-25 19:08:19.934
+insert into join_table_large_6 values(79, 79);
+### 2026-12-25 19:08:19.935
+insert into join_table_large_6 values(80, 80);
+### 2026-12-25 19:08:19.935
+insert into join_table_large_6 values(81, 81);
+### 2026-12-25 19:08:19.935
+insert into join_table_large_6 values(82, 82);
+### 2026-12-25 19:08:19.935
+insert into join_table_large_6 values(83, 83);
+### 2026-12-25 19:08:19.935
+insert into join_table_large_6 values(84, 84);
+### 2026-12-25 19:08:19.936
+insert into join_table_large_6 values(85, 85);
+### 2026-12-25 19:08:19.936
+insert into join_table_large_6 values(86, 86);
+### 2026-12-25 19:08:19.936
+insert into join_table_large_6 values(87, 87);
+### 2026-12-25 19:08:19.936
+insert into join_table_large_6 values(88, 88);
+### 2026-12-25 19:08:19.936
+insert into join_table_large_6 values(89, 89);
+### 2026-12-25 19:08:19.937
+insert into join_table_large_6 values(90, 90);
+### 2026-12-25 19:08:19.937
+insert into join_table_large_6 values(91, 91);
+### 2026-12-25 19:08:19.937
+insert into join_table_large_6 values(92, 92);
+### 2026-12-25 19:08:19.937
+insert into join_table_large_6 values(93, 93);
+### 2026-12-25 19:08:19.938
+insert into join_table_large_6 values(94, 94);
+### 2026-12-25 19:08:19.938
+insert into join_table_large_6 values(95, 95);
+### 2026-12-25 19:08:19.938
+insert into join_table_large_6 values(96, 96);
+### 2026-12-25 19:08:19.938
+insert into join_table_large_6 values(97, 97);
+### 2026-12-25 19:08:19.939
+insert into join_table_large_6 values(98, 98);
+### 2026-12-25 19:08:19.939
+insert into join_table_large_6 values(99, 99);
+### 2026-12-25 19:08:19.939
+insert into join_table_large_6 values(100, 100);
+### 2026-12-25 19:08:19.939
+select * from join_table_large_1 inner join join_table_large_2 on join_table_large_1.id=join_table_large_2.id inner join join_table_large_3 on join_table_large_1.id=join_table_large_3.id inner join join_table_large_4 on join_table_large_3.id=join_table_large_4.id inner join join_table_large_5 on 1=1 inner join join_table_large_6 on join_table_large_5.id=join_table_large_6.id where join_table_large_3.num3 <10 and join_table_large_5.num5>90;
+### 2026-12-25 19:08:26.115
+create table t_basic(id int, age int, name char, score float);
+### 2026-12-25 19:08:26.491
+insert into t_basic values(1,1, 'a', 1.0);
+### 2026-12-25 19:08:26.493
+insert into t_basic values(2,2, 'b', 2.0);
+### 2026-12-25 19:08:26.493
+insert into t_basic values(4,4, 'c', 3.0);
+### 2026-12-25 19:08:26.495
+insert into t_basic values(3,3, 'd', 4.0);
+### 2026-12-25 19:08:26.495
+insert into t_basic values(5,5, 'e', 5.5);
+### 2026-12-25 19:08:26.496
+insert into t_basic values(6,6, 'f', 6.6);
+### 2026-12-25 19:08:26.496
+insert into t_basic values(7,7, 'g', 7.7);
+### 2026-12-25 19:08:26.502
+delete from t_basic where id=3;
+### 2026-12-25 19:08:26.503
+select * from t_basic where id=1;
+### 2026-12-25 19:08:26.504
+select * from t_basic where id>=5;
+### 2026-12-25 19:08:26.504
+select * from t_basic where age>1 and age<3;
+### 2026-12-25 19:08:26.505
+select * from t_basic where t_basic.id=1 and t_basic.age=1;
+### 2026-12-25 19:08:26.506
+select * from t_basic where id=1 and age=1;
+### 2026-12-25 19:08:26.506
+select id, age, name, score from t_basic;
+### 2026-12-25 19:08:26.507
+select t_basic.id, t_basic.age, t_basic.name, t_basic.score from t_basic;
+### 2026-12-25 19:08:26.508
+select t_basic.id, t_basic.age, name from t_basic;
+### 2026-12-25 19:08:26.508
+create index i_id on t_basic (id);
+### 2026-12-25 19:08:26.515
+select * from t_basic;
+### 2026-12-25 19:08:26.515
+calc 1, 2, 3;
+### 2026-12-25 19:08:26.515
+calc 1 + 2 - 3+4;
+### 2026-12-25 19:08:26.515
+calc 2* 4;
+### 2026-12-25 19:08:26.515
+calc 3/2;
+### 2026-12-25 19:08:26.516
+calc 2* (1+3);
+### 2026-12-25 19:08:26.516
+calc (1+3) *2;
+### 2026-12-25 19:08:26.516
+calc 2 *-(10+2);
+### 2026-12-25 19:08:26.516
+calc (1+2) * (2 * (20+-(5*1)));
+### 2026-12-25 19:08:26.517
+calc 20/0;
+### 2026-12-25 19:08:26.517
+calc 13.2/0.0;
+### 2026-12-25 19:08:26.517
+calc "123" + 4;
+### 2026-12-25 19:08:26.518
+calc "abc" + 4;
+### 2026-12-25 19:08:26.519
+exit;
