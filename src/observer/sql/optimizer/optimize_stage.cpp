@@ -23,6 +23,8 @@ See the Mulan PSL v2 for more details. */
 #include "event/session_event.h"
 #include "event/sql_event.h"
 #include "sql/operator/logical_operator.h"
+#include "sql/expr/expression_iterator.h"
+#include "sql/operator/table_get_logical_operator.h"
 #include "sql/operator/group_by_logical_operator.h"
 #include "sql/stmt/stmt.h"
 #include "sql/optimizer/cascade/optimizer.h"
@@ -86,10 +88,37 @@ RC OptimizeStage::optimize(unique_ptr<LogicalOperator> &oper)
   return RC::SUCCESS;
 }
 
-// The vector aggregate state has no MIN/MAX implementation. Keep the whole
-// pipeline in tuple mode for such expressions, including mixed aggregates.
-static bool needs_tuple_aggregation(LogicalOperator &oper)
+// Row evaluation handles NULL from division, mixed types and unary minus.
+static bool has_arithmetic(Expression &expr)
 {
+  if (expr.type() == ExprType::ARITHMETIC) {
+    return true;
+  }
+  bool found = false;
+  ExpressionIterator::iterate_child_expr(expr, [&](unique_ptr<Expression> &child) {
+    if (child && has_arithmetic(*child)) {
+      found = true;
+    }
+    return RC::SUCCESS;
+  });
+  return found;
+}
+
+static bool needs_tuple_mode(LogicalOperator &oper)
+{
+  for (auto &expr : oper.expressions()) {
+    if (expr && has_arithmetic(*expr)) {
+      return true;
+    }
+  }
+  // The optimizer may have moved WHERE conditions into the table scan.
+  if (oper.type() == LogicalOperatorType::TABLE_GET) {
+    for (auto &expr : static_cast<TableGetLogicalOperator &>(oper).predicates()) {
+      if (expr && has_arithmetic(*expr)) {
+        return true;
+      }
+    }
+  }
   if (oper.type() == LogicalOperatorType::GROUP_BY) {
     auto &group = static_cast<GroupByLogicalOperator &>(oper);
     for (Expression *expr : group.aggregate_expressions()) {
@@ -100,7 +129,7 @@ static bool needs_tuple_aggregation(LogicalOperator &oper)
     }
   }
   for (auto &child : oper.children()) {
-    if (needs_tuple_aggregation(*child)) {
+    if (needs_tuple_mode(*child)) {
       return true;
     }
   }
@@ -112,7 +141,7 @@ RC OptimizeStage::generate_physical_plan(
 {
   RC rc = RC::SUCCESS;
   if (session->get_execution_mode() == ExecutionMode::CHUNK_ITERATOR &&
-      LogicalOperator::can_generate_vectorized_operator(logical_operator->type()) && !needs_tuple_aggregation(*logical_operator)) {
+      LogicalOperator::can_generate_vectorized_operator(logical_operator->type()) && !needs_tuple_mode(*logical_operator)) {
     LOG_TRACE("use chunk iterator");
     session->set_used_chunk_mode(true);
     rc    = physical_plan_generator_.create_vec(*logical_operator, physical_operator, session);

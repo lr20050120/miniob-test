@@ -177,7 +177,7 @@ UnboundAggregateExpr *create_aggregate_expression(const char *aggregate_name,
 /** type 定义了各种解析后的结果输出的是什么类型。类型对应了 union 中的定义的成员变量名称 **/
 %type <number>              type
 %type <condition>           condition
-%type <value>               value
+%type <value>               value literal
 %type <number>              number
 %type <cstring>             relation
 %type <comp>                comp_op
@@ -500,7 +500,13 @@ value_list:
       delete $3;
     }
     ;
+/* INSERT and UPDATE accept signed numbers. SELECT handles minus in expression. */
 value:
+    literal    { $$ = $1; }
+    | '-' NUMBER { $$ = new Value(-$2); }
+    | '-' FLOAT  { $$ = new Value(-$2); }
+    ;
+literal:
     NUMBER {
       $$ = new Value((int)$1);
       @$ = @1;
@@ -633,7 +639,7 @@ expression:
     | '*' {
       $$ = new StarExpr();
     }
-    | value {
+    | literal {
       $$ = new ValueExpr(*$1);
       $$->set_name(token_name(sql_string, &@$));
       delete $1;
