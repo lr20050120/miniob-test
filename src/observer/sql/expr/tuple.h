@@ -201,9 +201,6 @@ public:
       cell.set_null(true);
       return RC::SUCCESS;
     }
-    if (field_meta->is_text()) {
-      return table_->read_text(record_->data() + field_meta->offset(), cell);
-    }
     cell.set_data(this->record_->data() + field_meta->offset(), field_meta->len());
     return RC::SUCCESS;
   }

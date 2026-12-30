@@ -47,11 +47,6 @@ RC CreateIndexStmt::create(Db *db, const CreateIndexSqlNode &create_index, Stmt 
     return RC::SCHEMA_FIELD_NOT_EXIST;
   }
 
-  // A B+ tree over LOB offsets would not order the actual text.
-  if (field_meta->is_text()) {
-    return RC::INVALID_ARGUMENT;
-  }
-
   Index *index = table->find_index(create_index.index_name.c_str());
   if (nullptr != index) {
     LOG_WARN("index with name(%s) already exists. table name=%s", create_index.index_name.c_str(), table_name);

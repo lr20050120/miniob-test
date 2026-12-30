@@ -14,8 +14,6 @@ See the Mulan PSL v2 for more details. */
 
 #pragma once
 
-#include <mutex>
-
 #include "storage/table/table_meta.h"
 #include "storage/table/table_engine.h"
 #include "storage/common/chunk.h"
@@ -101,7 +99,6 @@ public:
   RC create_index(Trx *trx, const FieldMeta *field_meta, const char *index_name, bool unique = false);
 
   /// 将单个 Value 写入一条记录的指定字段，同时维护 NULL 标记。
-  RC read_text(const char *data, Value &value) const;
   RC set_value_to_record(char *record_data, const Value &value, const FieldMeta *field);
 
   RC get_record_scanner(RecordScanner *&scanner, Trx *trx, ReadWriteMode mode);
@@ -137,7 +134,6 @@ public:
   Index *find_index_by_field(const char *field_name) const;
 
 private:
-  std::mutex lob_mutex_;
   Db       *db_ = nullptr;
   TableMeta table_meta_;
   // DiskBufferPool    *data_buffer_pool_ = nullptr;  /// 数据文件关联的buffer pool

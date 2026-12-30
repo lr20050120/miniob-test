@@ -44,9 +44,6 @@ public:
   int         len() const;
   bool        visible() const;
   bool        nullable() const;
-  bool        is_text() const { return text_; }
-  void        set_text(bool text) { text_ = text; }
-  static constexpr int MAX_TEXT_BYTES = 4096;
   int         field_id() const;
 
 public:
@@ -64,5 +61,4 @@ protected:
   bool     visible_;
   int      field_id_;
   bool     nullable_ = false;
-  bool     text_ = false;
 };

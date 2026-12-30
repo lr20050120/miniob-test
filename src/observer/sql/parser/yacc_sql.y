@@ -97,7 +97,6 @@ UnboundAggregateExpr *create_aggregate_expression(const char *aggregate_name,
         TRX_ROLLBACK
         INT_T
         STRING_T
-        TEXT_T
         DATE_T
         FLOAT_T
         VECTOR_T
@@ -399,15 +398,6 @@ attr_def:
       $$->name = $1;
       $$->length = $4;
       $$->nullable = $6;
-    }
-    | ID TEXT_T nullable_opt
-    {
-      $$ = new AttrInfoSqlNode;
-      $$->type = AttrType::CHARS;
-      $$->name = $1;
-      $$->text = true;
-      $$->length = sizeof(int64_t) * 2;  // LOB offset and byte count
-      $$->nullable = $3;
     }
     | ID type nullable_opt
     {

@@ -13,7 +13,6 @@ See the Mulan PSL v2 for more details. */
 //
 
 #include <limits.h>
-#include "storage/record/lob_handler.h"
 #include <set>
 #include <string.h>
 
@@ -257,39 +256,6 @@ RC Table::make_record(int value_num, const Value *values, Record &record)
   return RC::SUCCESS;
 }
 
-// TEXT uses the existing string expression semantics. Only the record stores a reference.
-struct TextRef
-{
-  int64_t offset;
-  int64_t length;
-};
-static_assert(sizeof(TextRef) == 2 * sizeof(int64_t));
-
-RC Table::read_text(const char *data, Value &value) const
-{
-  TextRef ref;
-  memcpy(&ref, data, sizeof(ref));
-  if (ref.offset < 0 || ref.length < 0 || ref.length > FieldMeta::MAX_TEXT_BYTES) {
-    return RC::IOERR_READ;
-  }
-  if (ref.length == 0) {
-    value.set_string("");
-    return RC::SUCCESS;
-  }
-
-  LobFileHandler lob;
-  RC rc = lob.open_file(table_lob_file(db_->path().c_str(), name()).c_str());
-  if (OB_FAIL(rc)) {
-    return rc;
-  }
-  string bytes(ref.length, 0);
-  rc = lob.get_data(ref.offset, ref.length, bytes.data());
-  if (OB_SUCC(rc)) {
-    value.set_string(bytes.data(), ref.length);
-  }
-  return rc;
-}
-
 RC Table::set_value_to_record(char *record_data, const Value &value, const FieldMeta *field)
 {
   if (value.is_null()) {
@@ -304,31 +270,6 @@ RC Table::set_value_to_record(char *record_data, const Value &value, const Field
 
   table_meta_.set_null(record_data, field, false);
   memset(record_data + field->offset(), 0, field->len());
-  if (field->is_text()) {
-    if (value.attr_type() != AttrType::CHARS) {
-      return RC::INVALID_ARGUMENT;
-    }
-    TextRef ref{0, std::min(value.length(), FieldMeta::MAX_TEXT_BYTES)};
-    if (ref.length > 0) {
-      // Serialize seek-to-end + append. Updates leave the old record readable.
-      std::lock_guard<std::mutex> lock(lob_mutex_);
-      LobFileHandler lob;
-      const string path = table_lob_file(db_->path().c_str(), name());
-      RC rc = lob.open_file(path.c_str());
-      if (rc == RC::FILE_NOT_EXIST) {
-        rc = lob.create_file(path.c_str());
-      }
-      if (OB_FAIL(rc)) {
-        return rc;
-      }
-      rc = lob.insert_data(ref.offset, ref.length, value.data());
-      if (OB_FAIL(rc)) {
-        return rc;
-      }
-    }
-    memcpy(record_data + field->offset(), &ref, sizeof(ref));
-    return RC::SUCCESS;
-  }
   size_t       copy_len = field->len();
   const size_t data_len = value.length();
   if (field->type() == AttrType::CHARS) {

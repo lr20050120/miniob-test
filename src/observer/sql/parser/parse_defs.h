@@ -159,7 +159,6 @@ struct AttrInfoSqlNode
   string   name;    ///< Attribute name
   size_t   length;  ///< Length of attribute
   bool     nullable = false;  ///< 默认 NOT NULL，只有显式 NULL / NULLABLE 才允许空值
-  bool     text = false;      ///< TEXT is stored out of line but evaluated as a string
 };
 
 /**
