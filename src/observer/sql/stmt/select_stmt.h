@@ -21,6 +21,7 @@ See the Mulan PSL v2 for more details. */
 
 class FieldMeta;
 class FilterStmt;
+class BinderContext;
 class Db;
 class Table;
 
@@ -37,7 +38,8 @@ public:
   StmtType type() const override { return StmtType::SELECT; }
 
 public:
-  static RC create(Db *db, SelectSqlNode &select_sql, Stmt *&stmt);
+  static RC create(Db *db, SelectSqlNode &select_sql, Stmt *&stmt,
+      BinderContext *parent = nullptr, SubqueryExpr *owner = nullptr);
 
 public:
   const vector<Table *> &tables() const { return tables_; }

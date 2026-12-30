@@ -162,22 +162,35 @@ RC ExpressionBinder::bind_unbound_field_expression(
   const char *field_name = unbound_field_expr->field_name();
 
   Table *table = nullptr;
-  if (is_blank(table_name)) {
-    if (context_.query_tables().size() != 1) {
-      LOG_INFO("cannot determine table for field: %s", field_name);
-      return RC::SCHEMA_TABLE_NOT_EXIST;
+  shared_ptr<OuterRow> outer;
+  // 先找当前层的表和字段，找不到再向外层查找。
+  for (BinderContext *scope = &context_; scope; scope = scope->parent()) {
+    if (!is_blank(table_name)) {
+      table = scope->find_table(table_name);
+    } else {
+      for (Table *candidate : scope->query_tables()) {
+        if (candidate->table_meta().field(field_name)) {
+          if (table) {
+            return RC::INVALID_ARGUMENT;  // 同名字段无法确定属于哪张表。
+          }
+          table = candidate;
+        }
+      }
     }
-
-    table = context_.query_tables()[0];
-  } else {
-    table = context_.find_table(table_name);
-    if (nullptr == table) {
-      LOG_INFO("no such table in from list: %s", table_name);
-      return RC::SCHEMA_TABLE_NOT_EXIST;
+    if (table) {
+      break;
     }
+    if (!scope->parent() || !scope->owner()) {
+      return is_blank(table_name) ? RC::SCHEMA_FIELD_MISSING : RC::SCHEMA_TABLE_NOT_EXIST;
+    }
+    // 跨层引用时，经过的每一层都要随外层记录重新计算。
+    outer = scope->owner()->bind_outer_row();
   }
 
   if (0 == strcmp(field_name, "*")) {
+    if (outer) {
+      return RC::INVALID_ARGUMENT;
+    }
     wildcard_fields(table, bound_expressions, context_.query_tables().size() > 1);
   } else {
     const FieldMeta *field_meta = table->table_meta().field(field_name);
@@ -187,7 +200,7 @@ RC ExpressionBinder::bind_unbound_field_expression(
     }
 
     Field      field(table, field_meta);
-    FieldExpr *field_expr = new FieldExpr(field);
+    FieldExpr *field_expr = new FieldExpr(field, outer);
     // 多表结果集用 TABLE.COLUMN 作为列头，避免同名字段无法区分。
     field_expr->set_name(field_display_name(table, field_meta, context_.query_tables().size() > 1));
     bound_expressions.emplace_back(field_expr);
@@ -528,7 +541,7 @@ RC ExpressionBinder::bind_subquery_expression(
     }
 
     Stmt *stmt = nullptr;
-    RC rc = SelectStmt::create(db_, *subquery_expr->subquery(), stmt);
+    RC rc = SelectStmt::create(db_, *subquery_expr->subquery(), stmt, &context_, subquery_expr);
     if (OB_FAIL(rc)) {
       return rc;
     }

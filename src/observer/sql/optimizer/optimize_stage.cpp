@@ -89,14 +89,14 @@ RC OptimizeStage::optimize(unique_ptr<LogicalOperator> &oper)
 }
 
 // Row evaluation handles NULL from division, mixed types and unary minus.
-static bool has_arithmetic(Expression &expr)
+static bool needs_row_evaluation(Expression &expr)
 {
-  if (expr.type() == ExprType::ARITHMETIC) {
+  if (expr.type() == ExprType::ARITHMETIC || expr.type() == ExprType::SUBQUERY || expr.type() == ExprType::IN) {
     return true;
   }
   bool found = false;
   ExpressionIterator::iterate_child_expr(expr, [&](unique_ptr<Expression> &child) {
-    if (child && has_arithmetic(*child)) {
+    if (child && needs_row_evaluation(*child)) {
       found = true;
     }
     return RC::SUCCESS;
@@ -107,14 +107,14 @@ static bool has_arithmetic(Expression &expr)
 static bool needs_tuple_mode(LogicalOperator &oper)
 {
   for (auto &expr : oper.expressions()) {
-    if (expr && has_arithmetic(*expr)) {
+    if (expr && needs_row_evaluation(*expr)) {
       return true;
     }
   }
   // The optimizer may have moved WHERE conditions into the table scan.
   if (oper.type() == LogicalOperatorType::TABLE_GET) {
     for (auto &expr : static_cast<TableGetLogicalOperator &>(oper).predicates()) {
-      if (expr && has_arithmetic(*expr)) {
+      if (expr && needs_row_evaluation(*expr)) {
         return true;
       }
     }

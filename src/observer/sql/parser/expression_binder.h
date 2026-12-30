@@ -21,7 +21,11 @@ class Db;
 class BinderContext
 {
 public:
-  BinderContext()          = default;
+  BinderContext(BinderContext *parent = nullptr, SubqueryExpr *owner = nullptr)
+      : parent_(parent), owner_(owner) {}
+
+  BinderContext *parent() const { return parent_; }
+  SubqueryExpr *owner() const { return owner_; }
   virtual ~BinderContext() = default;
 
   void add_table(Table *table) { query_tables_.push_back(table); }
@@ -31,6 +35,8 @@ public:
   const vector<Table *> &query_tables() const { return query_tables_; }
 
 private:
+  BinderContext *parent_;
+  SubqueryExpr *owner_;
   vector<Table *> query_tables_;
 };
 

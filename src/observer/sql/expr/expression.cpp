@@ -28,7 +28,11 @@ using namespace std;
 
 RC FieldExpr::get_value(const Tuple &tuple, Value &value) const
 {
-  return tuple.find_cell(TupleCellSpec(table_name(), field_name()), value);
+  const Tuple *row = outer_ ? outer_->tuple : &tuple;
+  if (row == nullptr) {
+    return RC::INTERNAL;
+  }
+  return row->find_cell(TupleCellSpec(table_name(), field_name()), value);
 }
 
 bool FieldExpr::equal(const Expression &other) const
@@ -40,7 +44,7 @@ bool FieldExpr::equal(const Expression &other) const
     return false;
   }
   const auto &other_field_expr = static_cast<const FieldExpr &>(other);
-  return table_name() == other_field_expr.table_name() && field_name() == other_field_expr.field_name();
+  return outer_ == other_field_expr.outer_ && table_name() == other_field_expr.table_name() && field_name() == other_field_expr.field_name();
 }
 
 // TODO: 在进行表达式计算时，`chunk` 包含了所有列，因此可以通过 `field_id` 获取到对应列。
@@ -112,6 +116,7 @@ struct SubqueryExpr::State
   unique_ptr<SelectStmt>    stmt;
   AttrType                  value_type = AttrType::UNDEFINED;
 
+  shared_ptr<OuterRow>         outer;
   bool                         evaluated = false;
   bool                         allow_multiple_rows = false;
   RC                           result_rc = RC::SUCCESS;
@@ -241,6 +246,11 @@ RC SubqueryExpr::evaluate_state(State &state, vector<Value> &values)
     }
   }
 
+  // 相关子查询的结果随外层记录变化，不能缓存。
+  if (state.outer) {
+    values = std::move(result);
+    return rc;
+  }
   state.evaluated = true;
   state.result_rc = rc;
   state.values    = result;
@@ -248,9 +258,25 @@ RC SubqueryExpr::evaluate_state(State &state, vector<Value> &values)
   return rc;
 }
 
-RC SubqueryExpr::execute(vector<Value> &values) const
+shared_ptr<OuterRow> SubqueryExpr::bind_outer_row()
 {
-  return evaluate_state(*state_, values);
+  if (!state_->outer) {
+    state_->outer = make_shared<OuterRow>();
+  }
+  return state_->outer;
+}
+
+RC SubqueryExpr::execute(const Tuple &tuple, vector<Value> &values) const
+{
+  if (!state_->outer) {
+    return evaluate_state(*state_, values);
+  }
+
+  // 沿用执行计划，换一行重新计算，结束后清空指针。
+  state_->outer->tuple = &tuple;
+  RC rc = evaluate_state(*state_, values);
+  state_->outer->tuple = nullptr;
+  return rc;
 }
 
 RC SubqueryExpr::prepare_all_scalar()
@@ -261,7 +287,7 @@ RC SubqueryExpr::prepare_all_scalar()
   RC rc = RC::SUCCESS;
   for (std::weak_ptr<State> &weak_state : pending) {
     shared_ptr<State> state = weak_state.lock();
-    if (!state || state->evaluated || !state->stmt) {
+    if (!state || state->outer || state->evaluated || !state->stmt) {
       continue;
     }
     vector<Value> values;
@@ -280,10 +306,10 @@ RC SubqueryExpr::prepare_all_scalar()
   return rc;
 }
 
-RC SubqueryExpr::get_value(const Tuple &, Value &value) const
+RC SubqueryExpr::get_value(const Tuple &tuple, Value &value) const
 {
   vector<Value> values;
-  RC rc = execute(values);
+  RC rc = execute(tuple, values);
   if (OB_FAIL(rc)) {
     return rc;
   }
@@ -328,7 +354,7 @@ RC InExpr::get_value(const Tuple &tuple, Value &value) const
   }
 
   vector<Value> values;
-  rc = subquery->execute(values);
+  rc = subquery->execute(tuple, values);
   if (OB_FAIL(rc)) {
     return rc;
   }

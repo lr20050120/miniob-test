@@ -24,6 +24,12 @@ See the Mulan PSL v2 for more details. */
 
 class Tuple;
 
+// 子查询执行期间，记录外层正在处理的那一行。
+struct OuterRow
+{
+  const Tuple *tuple = nullptr;
+};
+
 /**
  * @defgroup Expression
  * @brief 表达式
@@ -201,13 +207,13 @@ class FieldExpr : public Expression
 public:
   FieldExpr() = default;
   FieldExpr(const Table *table, const FieldMeta *field) : field_(table, field) {}
-  FieldExpr(const Field &field) : field_(field) {}
+  FieldExpr(const Field &field, shared_ptr<OuterRow> outer = nullptr) : field_(field), outer_(outer) {}
 
   virtual ~FieldExpr() = default;
 
   bool equal(const Expression &other) const override;
 
-  unique_ptr<Expression> copy() const override { return make_unique<FieldExpr>(field_); }
+  unique_ptr<Expression> copy() const override { return make_unique<FieldExpr>(field_, outer_); }
 
   ExprType type() const override { return ExprType::FIELD; }
   AttrType value_type() const override { return field_.attr_type(); }
@@ -226,6 +232,7 @@ public:
 
 private:
   Field field_;
+  shared_ptr<OuterRow> outer_;
 };
 
 /**
@@ -563,7 +570,8 @@ public:
   void set_bound_statement(unique_ptr<SelectStmt> stmt, AttrType type);
 
   /// 返回子查询的所有结果行（IN 子查询可能有多行）。
-  RC execute(vector<Value> &values) const;
+  RC execute(const Tuple &tuple, vector<Value> &values) const;
+  shared_ptr<OuterRow> bind_outer_row();
 
   /// IN 子查询允许多行；标量比较子查询必须最多一行。
   void set_allow_multiple_rows(bool allow);
