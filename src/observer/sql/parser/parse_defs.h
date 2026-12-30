@@ -214,10 +214,10 @@ struct AnalyzeTableSqlNode
  */
 struct CreateIndexSqlNode
 {
-  bool   unique = false;
-  string index_name;      ///< Index name
-  string relation_name;   ///< Relation name
-  string attribute_name;  ///< Attribute name
+  bool unique = false;
+  string index_name;
+  string relation_name;
+  vector<string> attribute_names;
 };
 
 /**

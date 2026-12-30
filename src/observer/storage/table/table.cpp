@@ -357,8 +357,7 @@ RC Table::check_unique_keys(Trx *trx, span<const Record> records, const FieldMet
     if (!meta->is_unique()) {
       continue;
     }
-    const FieldMeta *field = table_meta_.field(meta->field());
-    if (updated_field && field != updated_field) {
+    if (updated_field && !meta->contains(*updated_field)) {
       continue;
     }
 
@@ -366,21 +365,19 @@ RC Table::check_unique_keys(Trx *trx, span<const Record> records, const FieldMet
     if (!index) {
       return RC::INTERNAL;
     }
-    // Compare encoded values with the same rules as the B+ tree. The records
-    // own the key bytes for the duration of this statement.
     AttrComparator compare;
-    compare.init(field->type(), field->len());
-    auto less = [&](const char *a, const char *b) { return compare(a, b) < 0; };
-    std::set<const char *, decltype(less)> seen(less);
+    compare.init(meta->key_type(), meta->key_length());
+    auto less = [&](const string &a, const string &b) { return compare(a.data(), b.data()) < 0; };
+    std::set<string, decltype(less)> seen(less);
     for (const Record &record : records) {
-      if (table_meta_.is_null(record.data(), field)) {
+      string key;
+      if (!meta->make_key(table_meta_, record.data(), key)) {
         continue;
       }
-      const char *key = record.data() + field->offset();
       if (!seen.insert(key).second) {
         return RC::RECORD_DUPLICATE_KEY;
       }
-      RC rc = index->check_unique(*this, key, trx, updated_field ? &record.rid() : nullptr);
+      RC rc = index->check_unique(*this, key.data(), trx, updated_field ? &record.rid() : nullptr);
       if (OB_FAIL(rc)) {
         return rc;
       }
@@ -389,9 +386,9 @@ RC Table::check_unique_keys(Trx *trx, span<const Record> records, const FieldMet
   return RC::SUCCESS;
 }
 
-RC Table::create_index(Trx *trx, const FieldMeta *field_meta, const char *index_name, bool unique)
+RC Table::create_index(Trx *trx, const IndexMeta &meta)
 {
-  return engine_->create_index(trx, field_meta, index_name, unique);
+  return engine_->create_index(trx, meta);
 }
 
 RC Table::delete_record(const Record &record)

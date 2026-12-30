@@ -37,6 +37,5 @@ RC CreateIndexExecutor::execute(SQLStageEvent *sql_event)
   if (OB_FAIL(rc)) {
     return rc;
   }
-  return table->create_index(trx, create_index_stmt->field_meta(), create_index_stmt->index_name().c_str(),
-      create_index_stmt->is_unique());
+  return table->create_index(trx, create_index_stmt->meta());
 }

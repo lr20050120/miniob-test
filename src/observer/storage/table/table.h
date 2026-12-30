@@ -98,7 +98,7 @@ public:
   // TODO refactor
   RC check_unique_keys(Trx *trx, span<const Record> records, const FieldMeta *updated_field = nullptr);
 
-  RC create_index(Trx *trx, const FieldMeta *field_meta, const char *index_name, bool unique = false);
+  RC create_index(Trx *trx, const IndexMeta &meta);
 
   /// 将单个 Value 写入一条记录的指定字段，同时维护 NULL 标记。
   RC read_text(const char *data, Value &value) const;

@@ -25,13 +25,7 @@ RC Index::init(const IndexMeta &index_meta, const FieldMeta &field_meta)
 
 RC Index::check_unique(Table &table, const char *key, Trx *trx, const RID *ignore)
 {
-  // 唯一索引不把 NULL 视为重复值。key 指向记录中的字段起始位置。
-  const char *record_data = key - field_meta_.offset();
-  if (table.table_meta().is_null(record_data, &field_meta_)) {
-    return RC::SUCCESS;
-  }
-
-  const int len = field_meta_.len();
+  const int len = index_meta_.key_length();
   unique_ptr<IndexScanner> scanner(create_scanner(key, len, true, key, len, true));
   if (!scanner) {
     return RC::INTERNAL;

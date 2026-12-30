@@ -17,8 +17,10 @@ See the Mulan PSL v2 for more details. */
 #include "common/sys/rc.h"
 #include "common/lang/string.h"
 
+#include "common/lang/vector.h"
+#include "storage/field/field_meta.h"
+
 class TableMeta;
-class FieldMeta;
 
 namespace Json {
 class Value;
@@ -41,6 +43,13 @@ public:
   const char *name() const;
   const char *field() const;
 
+  RC init_columns(const char *name, const TableMeta &table, const vector<string> &names, bool unique);
+  bool composite() const { return columns_.size() > 1; }
+  bool contains(const FieldMeta &field) const;
+  bool make_key(const TableMeta &table, const char *record, string &key) const;
+  int key_length() const { return key_length_; }
+  AttrType key_type() const { return composite() ? AttrType::CHARS : columns_.front().type(); }
+
   bool is_unique() const { return unique_; }
 
   void desc(ostream &os) const;
@@ -50,6 +59,9 @@ public:
   static RC from_json(const TableMeta &table, const Json::Value &json_value, IndexMeta &index);
 
 protected:
+  // Own the layout: TableMeta swaps its field vector after publishing an index.
+  vector<FieldMeta> columns_;
+  int key_length_ = 0;
   bool   unique_ = false;
   string name_;   // index's name
   string field_;  // field's name

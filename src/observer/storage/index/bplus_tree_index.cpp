@@ -30,7 +30,7 @@ RC BplusTreeIndex::create(Table *table, const char *file_name, const IndexMeta &
   Index::init(index_meta, field_meta);
 
   BufferPoolManager &bpm = table->db()->buffer_pool_manager();
-  RC rc = index_handler_.create(table->db()->log_handler(), bpm, file_name, field_meta.type(), field_meta.len());
+  RC rc = index_handler_.create(table->db()->log_handler(), bpm, file_name, index_meta.key_type(), index_meta.key_length());
   if (RC::SUCCESS != rc) {
     LOG_WARN("Failed to create index_handler, file_name:%s, index:%s, field:%s, rc:%s",
         file_name, index_meta.name(), index_meta.field(), strrc(rc));
@@ -82,10 +82,11 @@ RC BplusTreeIndex::close()
 
 RC BplusTreeIndex::insert_entry(const char *record, const RID *rid)
 {
-  const char *key = record + field_meta_.offset();
-  if (table_->table_meta().is_null(record, &field_meta_)) {
+  string encoded;
+  if (!index_meta_.make_key(table_->table_meta(), record, encoded)) {
     return RC::SUCCESS;
   }
+  const char *key = encoded.data();
   // MVCC indexes retain historical versions. Their checks require a transaction
   // snapshot and are performed before the write, not on raw index entries.
   if (!index_meta_.is_unique() || table_->table_meta().sys_field_num() != 0) {
@@ -101,10 +102,11 @@ RC BplusTreeIndex::insert_entry(const char *record, const RID *rid)
 
 RC BplusTreeIndex::delete_entry(const char *record, const RID *rid)
 {
-  if (table_->table_meta().is_null(record, &field_meta_)) {
+  string encoded;
+  if (!index_meta_.make_key(table_->table_meta(), record, encoded)) {
     return RC::SUCCESS;
   }
-  return index_handler_.delete_entry(record + field_meta_.offset(), rid);
+  return index_handler_.delete_entry(encoded.data(), rid);
 }
 
 IndexScanner *BplusTreeIndex::create_scanner(

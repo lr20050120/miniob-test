@@ -102,8 +102,11 @@ RC HeapTableEngine::update_record_with_trx(const Record &old_record, const Recor
   };
 
   for (Index *index : indexes_) {
-    const FieldMeta *field = table_meta_->field(index->index_meta().field());
-    if (memcmp(old_record.data() + field->offset(), new_record.data() + field->offset(), field->len()) == 0) {
+    const IndexMeta &meta = index->index_meta();
+    string old_key, new_key;
+    const bool had_key = meta.make_key(*table_meta_, old_record.data(), old_key);
+    const bool has_key = meta.make_key(*table_meta_, new_record.data(), new_key);
+    if (had_key == has_key && (!had_key || old_key == new_key)) {
       continue;
     }
     RC rc = index->insert_entry(new_record.data(), &rid);
@@ -162,23 +165,14 @@ RC HeapTableEngine::get_chunk_scanner(ChunkFileScanner &scanner, Trx *trx, ReadW
   return rc;
 }
 
-RC HeapTableEngine::create_index(Trx *trx, const FieldMeta *field_meta, const char *index_name, bool unique)
+RC HeapTableEngine::create_index(Trx *trx, const IndexMeta &new_index_meta)
 {
-  if (common::is_blank(index_name) || nullptr == field_meta) {
-    LOG_INFO("Invalid input arguments, table name is %s, index_name is blank or attribute_name is blank", table_meta_->name());
+  const char *index_name = new_index_meta.name();
+  const FieldMeta *field_meta = table_meta_->field(new_index_meta.field());
+  if (!field_meta || common::is_blank(index_name)) {
     return RC::INVALID_ARGUMENT;
   }
-
-  IndexMeta new_index_meta;
-
-  RC rc = new_index_meta.init(index_name, *field_meta, unique);
-  if (rc != RC::SUCCESS) {
-    LOG_INFO("Failed to init IndexMeta in table:%s, index_name:%s, field_name:%s", 
-             table_meta_->name(), index_name, field_meta->name());
-    return rc;
-  }
-
-  // 创建索引相关数据
+  RC rc = RC::SUCCESS;
   BplusTreeIndex *index      = new BplusTreeIndex();
   string          index_file = table_index_file(db_->path().c_str(), table_meta_->name(), index_name);
 
@@ -205,8 +199,12 @@ RC HeapTableEngine::create_index(Trx *trx, const FieldMeta *field_meta, const ch
 
   Record record;
   while (OB_SUCC(rc = scan->next(record))) {
-    if (unique && table_meta_->sys_field_num() != 0) {
-      rc = index->check_unique(*table_, record.data() + field_meta->offset());
+    if (new_index_meta.is_unique() && table_meta_->sys_field_num() != 0) {
+      string key;
+      if (!new_index_meta.make_key(*table_meta_, record.data(), key)) {
+        continue;
+      }
+      rc = index->check_unique(*table_, key.data());
       if (OB_FAIL(rc)) {
         return rc;
       }

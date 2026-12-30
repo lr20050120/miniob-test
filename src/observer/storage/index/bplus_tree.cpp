@@ -801,6 +801,11 @@ RC BplusTreeHandler::create(LogHandler &log_handler,
                             int internal_max_size /* = -1*/,
                             int leaf_max_size /* = -1 */)
 {
+  // Reject oversized keys before creating a file that cannot split safely.
+  if (attr_length <= 0 || attr_length > static_cast<int>(BP_PAGE_DATA_SIZE) ||
+      calc_internal_page_capacity(attr_length) < 3 || calc_leaf_page_capacity(attr_length) < 3) {
+    return RC::INVALID_ARGUMENT;
+  }
   RC rc = bpm.create_file(file_name);
   if (OB_FAIL(rc)) {
     LOG_WARN("Failed to create file. file name=%s, rc=%d:%s", file_name, rc, strrc(rc));
