@@ -94,6 +94,7 @@ RC TableMeta::init(int32_t table_id, const char *name, const vector<FieldMeta> *
       return rc;
     }
 
+    fields_[i + trx_field_num].set_text(attr_info.text);
     field_offset += attr_info.length;
   }
 

@@ -92,6 +92,9 @@ void FieldMeta::to_json(Json::Value &json_value) const
   json_value[FIELD_LEN]     = attr_len_;
   json_value[FIELD_VISIBLE] = visible_;
   json_value[FIELD_NULLABLE] = nullable_;
+  if (text_) {
+    json_value["text"] = true;
+  }
   json_value[FIELD_FIELD_ID] = field_id_;
 }
 
@@ -148,5 +151,9 @@ RC FieldMeta::from_json(const Json::Value &json_value, FieldMeta &field)
   int         field_id  = field_id_value.asInt();
   // 老版本元数据没有 nullable 字段，保持其原有“非空”行为。
   bool nullable = json_value.get("nullable", false).asBool();
+  field.set_text(json_value.get("text", false).asBool());
+  if (field.is_text() && (type != AttrType::CHARS || len != 2 * sizeof(int64_t))) {
+    return RC::INVALID_ARGUMENT;
+  }
   return field.init(name, type, offset, len, visible, field_id, nullable);
 }

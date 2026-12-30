@@ -34,7 +34,12 @@ public:
 
   RC insert_data(int64_t &offset, int64_t length, const char *data);
 
-  RC get_data(int64_t offset, int64_t length, char *data) { return file_.read_at(offset, length, data); }
+  RC get_data(int64_t offset, int64_t length, char *data)
+  {
+    int64_t bytes = 0;
+    RC rc = file_.read_at(offset, length, data, &bytes);
+    return rc == RC::SUCCESS && bytes != length ? RC::IOERR_READ : rc;
+  }
 
 private:
   PersistHandler file_;
